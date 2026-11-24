@@ -1,0 +1,166 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // This security rules file assumes the following data structures
+    // for a private portfolio visitor analytics system:
+    //
+    // Collection: visitors/{visitorId}
+    // Document ID: visitorId (string, 8..64 chars, must match data.visitorId)
+    // Access: Public create-only (immutable once created); owner-only read/delete
+    // Fields:
+    //   - visitorId: string (required, 8..64 chars, must equal {visitorId})
+    //   - firstVisit: timestamp (required, must equal server request.time)
+    //   - landingPath: string (required, max 200 chars)
+    //   - userAgent: string (optional, max 300 chars)
+    //   - referrer: string (optional, max 300 chars)
+    //   - timezone: string (optional, max 100 chars)
+    //
+    // Collection: visits/{visitId}
+    // Document ID: visitId (string, 8..80 chars)
+    // Access: Public create-only (immutable once created); owner-only read/delete
+    // Fields:
+    //   - visitorId: string (required, 8..64 chars)
+    //   - visitedAt: timestamp (required, must equal server request.time)
+    //   - path: string (required, max 200 chars)
+    //   - deviceType: string (required, enum: 'desktop' | 'mobile' | 'tablet')
+    //   - referrer: string (optional, max 300 chars)
+    //   - screen: string (optional, max 30 chars)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the caller is the verified portfolio owner.
+    // NOTE: You can update the owner email address below if the
+    // portfolio owner's Firebase Auth email changes.
+    function isOwner() {
+      return isAuthenticated() &&
+             'email_verified' in request.auth.token &&
+             request.auth.token.email_verified == true &&
+             'email' in request.auth.token &&
+             request.auth.token.email == 'mrsaisaketh@gmail.com';
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that all required fields exist on the document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate a required string field within [minLen, maxLen]
+    function isValidString(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+             request.resource.data[field].size() >= minLen &&
+             request.resource.data[field].size() <= maxLen;
+    }
+
+    // Validate an optional string field (if present, must be a string within [minLen, maxLen])
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+             (request.resource.data[field] is string &&
+              request.resource.data[field].size() >= minLen &&
+              request.resource.data[field].size() <= maxLen);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    // Validate payload for creating a unique visitor document
+    function isValidVisitor(visitorId) {
+      return visitorId is string &&
+             visitorId.size() >= 8 &&
+             visitorId.size() <= 64 &&
+             hasOnlyAllowedFields([
+               'visitorId',
+               'firstVisit',
+               'userAgent',
+               'referrer',
+               'landingPath',
+               'timezone'
+             ]) &&
+             hasRequiredFields(['visitorId', 'firstVisit', 'landingPath']) &&
+             request.resource.data.visitorId is string &&
+             request.resource.data.visitorId == visitorId &&
+             request.resource.data.firstVisit is timestamp &&
+             request.resource.data.firstVisit == request.time &&
+             isValidString('landingPath', 0, 200) &&
+             isValidOptionalString('userAgent', 0, 300) &&
+             isValidOptionalString('referrer', 0, 300) &&
+             isValidOptionalString('timezone', 0, 100);
+    }
+
+    // Validate payload for creating an individual visit session document
+    function isValidVisit(visitId) {
+      return visitId is string &&
+             visitId.size() >= 8 &&
+             visitId.size() <= 80 &&
+             hasOnlyAllowedFields([
+               'visitorId',
+               'visitedAt',
+               'path',
+               'referrer',
+               'deviceType',
+               'screen'
+             ]) &&
+             hasRequiredFields(['visitorId', 'visitedAt', 'path', 'deviceType']) &&
+             isValidString('visitorId', 8, 64) &&
+             request.resource.data.visitedAt is timestamp &&
+             request.resource.data.visitedAt == request.time &&
+             isValidString('path', 0, 200) &&
+             request.resource.data.deviceType is string &&
+             request.resource.data.deviceType in ['desktop', 'mobile', 'tablet'] &&
+             isValidOptionalString('referrer', 0, 300) &&
+             isValidOptionalString('screen', 0, 30);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Unique visitors collection:
+    // - Anyone can create a valid new visitor record once (write-only).
+    // - Updates are completely disabled so records remain immutable.
+    // - Only the verified portfolio owner can read or delete records.
+    match /visitors/{visitorId} {
+      allow read, delete: if isOwner();
+      allow update: if false;
+      allow create: if isValidVisitor(visitorId);
+    }
+
+    // Individual visit sessions collection:
+    // - Anyone can log a valid new visit session once (write-only).
+    // - Updates are completely disabled so records remain immutable.
+    // - Only the verified portfolio owner can read or delete records.
+    match /visits/{visitId} {
+      allow read, delete: if isOwner();
+      allow update: if false;
+      allow create: if isValidVisit(visitId);
+    }
+
+    // ===============================================================
+    // Default Deny Fallback
+    // ===============================================================
+
+    // Explicitly deny read/write access to all other paths and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

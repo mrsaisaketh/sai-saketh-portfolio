@@ -1,9 +1,25 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ArrowUp, Github, Linkedin, Mail, Code2 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
-export default function Footer() {
+export default function Footer({ onOwnerTrigger }) {
+  const tapStateRef = useRef({ count: 0, lastTap: 0 });
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const handleCopyrightTap = () => {
+    const now = Date.now();
+    if (now - tapStateRef.current.lastTap > 2000) {
+      tapStateRef.current.count = 1;
+    } else {
+      tapStateRef.current.count += 1;
+    }
+    tapStateRef.current.lastTap = now;
+
+    if (tapStateRef.current.count >= 5) {
+      tapStateRef.current.count = 0;
+      onOwnerTrigger?.();
+    }
+  };
 
   return (
     <footer className="relative z-10 bg-white border-t border-slate-200 pt-12 pb-10 overflow-hidden shadow-sm">
@@ -24,7 +40,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-slate-500 gap-2">
-          <p>© {new Date().getFullYear()} Sai Saketh. All rights reserved.</p>
+          <p onClick={handleCopyrightTap} className="select-none">© {new Date().getFullYear()} Sai Saketh. All rights reserved.</p>
           <p>Built with React, Vite, Tailwind CSS & Framer Motion</p>
         </div>
       </div>

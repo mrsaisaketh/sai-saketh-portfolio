@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, Suspense, lazy } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { initLenis } from './utils/lenis';
+import { recordPortfolioVisit } from './services/visitorTracker';
 import BackgroundCanvas from './components/BackgroundCanvas';
 import CustomCursor from './components/CustomCursor';
 import LoadingScreen from './components/LoadingScreen';
@@ -15,8 +16,57 @@ import Achievements from './components/Achievements';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
+const OwnerAnalyticsModal = lazy(() => import('./components/OwnerAnalyticsModal'));
+
+function hasOwnerUrlTrigger() {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  return window.location.hash === '#owner' || params.get('owner') === '1';
+}
+
 export default function App() {
   const [loading, setLoading] = useState(true);
+  const [ownerModalOpen, setOwnerModalOpen] = useState(() => hasOwnerUrlTrigger());
+  const [mountOwnerModal, setMountOwnerModal] = useState(() => hasOwnerUrlTrigger());
+
+  const openOwnerModal = useCallback(() => {
+    setMountOwnerModal(true);
+    setOwnerModalOpen(true);
+  }, []);
+
+  const closeOwnerModal = useCallback(() => {
+    setOwnerModalOpen(false);
+    if (window.location.hash === '#owner') {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }, []);
+
+  useEffect(() => {
+    recordPortfolioVisit();
+  }, []);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      if (hasOwnerUrlTrigger()) {
+        openOwnerModal();
+      }
+    };
+
+    const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        setMountOwnerModal(true);
+        setOwnerModalOpen((prev) => !prev);
+      }
+    };
+
+    window.addEventListener('hashchange', onHashChange);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [openOwnerModal]);
 
   useEffect(() => {
     if (!loading) {
@@ -46,8 +96,14 @@ export default function App() {
             <Achievements />
             <Contact />
           </main>
-          <Footer />
+          <Footer onOwnerTrigger={openOwnerModal} />
         </>
+      )}
+
+      {mountOwnerModal && (
+        <Suspense fallback={null}>
+          <OwnerAnalyticsModal isOpen={ownerModalOpen} onClose={closeOwnerModal} />
+        </Suspense>
       )}
     </div>
   );
