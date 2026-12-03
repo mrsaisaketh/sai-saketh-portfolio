@@ -412,7 +412,7 @@ export default function Contact() {
 
           <div className="space-y-2">
             <h1 id="contact-success-title" className="text-2xl font-black font-display text-slate-900">
-              Message Sent!
+              Message Sent Successfully!
             </h1>
             <p className="text-sm text-slate-600 leading-relaxed">
               Thank you{lastSenderName ? `, ${lastSenderName}` : ''}! Your message has been sent to Sai Saketh. I will reply within 12 hours.
