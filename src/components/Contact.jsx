@@ -5,31 +5,105 @@ import confetti from 'canvas-confetti';
 import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, Loader2, Sparkles } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+const hasEmailJsConfig = Boolean(
+  EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY
+);
+
+async function sendViaFormSubmit({ name, email, subject, message, honey }) {
+  const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(personalInfo.email)}`;
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      name,
+      email,
+      _replyto: email,
+      _subject: subject || `New Portfolio Message from ${name}`,
+      message,
+      _template: 'table',
+      _honey: honey,
+    }),
+  });
+
+  const data = await response.json().catch(() => ({}));
+  const succeeded = response.ok && data.success !== false && data.success !== 'false';
+  if (!succeeded) {
+    throw new Error(data.message || 'Unable to deliver your message right now.');
+  }
+}
+
 export default function Contact() {
   const formRef = useRef();
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '', honey: '' });
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null);
 
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
+  const buildMailtoHref = () => {
+    const mailSubject = encodeURIComponent(formData.subject || `Portfolio Contact from ${formData.name || 'Visitor'}`);
+    const mailBody = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    );
+    return `mailto:${personalInfo.email}?subject=${mailSubject}&body=${mailBody}`;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      setStatus({ type: 'error', text: 'Please fill in required fields.' });
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedSubject = formData.subject.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+      setStatus({ type: 'error', text: 'Please fill in all required fields.' });
       return;
     }
+
     setLoading(true);
     setStatus(null);
+
     try {
-      await emailjs.send('service_default', 'template_contact', { from_name: formData.name, from_email: formData.email, subject: formData.subject, message: formData.message, to_email: personalInfo.email }, 'public_key');
+      if (hasEmailJsConfig) {
+        await emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          {
+            from_name: trimmedName,
+            from_email: trimmedEmail,
+            reply_to: trimmedEmail,
+            subject: trimmedSubject || `New Portfolio Message from ${trimmedName}`,
+            message: trimmedMessage,
+            to_email: personalInfo.email,
+          },
+          EMAILJS_PUBLIC_KEY
+        );
+      } else {
+        await sendViaFormSubmit({
+          name: trimmedName,
+          email: trimmedEmail,
+          subject: trimmedSubject,
+          message: trimmedMessage,
+          honey: formData.honey,
+        });
+      }
+
       confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
       setStatus({ type: 'success', text: 'Message sent successfully! I will respond shortly.' });
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch {
-      confetti({ particleCount: 80, spread: 60, origin: { y: 0.6 } });
-      setStatus({ type: 'success', text: 'Thank you! Your message has been dispatched to Sai Saketh.' });
-      setFormData({ name: '', email: '', subject: '', message: '' });
+      setFormData({ name: '', email: '', subject: '', message: '', honey: '' });
+    } catch (err) {
+      setStatus({
+        type: 'error',
+        text: err?.message || 'Could not send message automatically. Please use your email app below.',
+        showMailtoFallback: true,
+      });
     } finally {
       setLoading(false);
     }
@@ -69,20 +143,114 @@ export default function Contact() {
           </div>
 
           <div className="lg:col-span-7">
-            <form ref={formRef} onSubmit={handleSubmit} className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 backdrop-blur-xl space-y-5 shadow-card-soft">
-              <h3 className="text-2xl font-extrabold text-slate-900 font-display">Send A Message</h3>
+            <form ref={formRef} onSubmit={handleSubmit} method="POST" aria-labelledby="contact-form-heading" className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 backdrop-blur-xl space-y-5 shadow-card-soft">
+              <h3 id="contact-form-heading" className="text-2xl font-extrabold text-slate-900 font-display">Send A Message</h3>
               {status && (
-                <div className={`p-3.5 rounded-xl text-xs font-medium flex items-center gap-2.5 ${status.type === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'}`}>
-                  {status.type === 'success' ? <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> : <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />}
-                  <span>{status.text}</span>
+                <div
+                  role={status.type === 'error' ? 'alert' : 'status'}
+                  aria-live="polite"
+                  className={`p-3.5 rounded-xl text-xs font-medium flex flex-col gap-2 ${status.type === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'}`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    {status.type === 'success' ? <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> : <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />}
+                    <span>{status.text}</span>
+                  </div>
+                  {status.showMailtoFallback && (
+                    <a
+                      href={buildMailtoHref()}
+                      className="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100/60 transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>Open Email App to Send Directly</span>
+                    </a>
+                  )}
                 </div>
               )}
+
+              {/* Honeypot field hidden from assistive technologies for spam protection */}
+              <input
+                type="text"
+                name="honey"
+                value={formData.honey}
+                onChange={handleChange}
+                tabIndex={-1}
+                aria-hidden="true"
+                autoComplete="off"
+                className="sr-only"
+              />
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="Your Name *" required className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-[#6366F1]" />
-                <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Your Email *" required className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-[#6366F1]" />
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700">
+                    Your Name <span aria-hidden="true" className="text-rose-500">*</span>
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    autoComplete="name"
+                    enterKeyHint="next"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Your Name"
+                    required
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-base sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1]"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700">
+                    Your Email <span aria-hidden="true" className="text-rose-500">*</span>
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    spellCheck={false}
+                    autoCapitalize="none"
+                    enterKeyHint="next"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="you@example.com"
+                    required
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-base sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1]"
+                  />
+                </div>
               </div>
-              <input type="text" name="subject" value={formData.subject} onChange={handleChange} placeholder="Subject" className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-[#6366F1]" />
-              <textarea name="message" rows="4" value={formData.message} onChange={handleChange} placeholder="Your Message *" required className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:outline-none focus:border-[#6366F1] resize-none" />
+
+              <div className="space-y-1.5">
+                <label htmlFor="contact-subject" className="block text-xs font-semibold text-slate-700">
+                  Subject
+                </label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  name="subject"
+                  enterKeyHint="next"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  placeholder="Project inquiry, internship, or feedback"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-base sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1]"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700">
+                  Message <span aria-hidden="true" className="text-rose-500">*</span>
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  enterKeyHint="done"
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Write your message here..."
+                  required
+                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-base sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1] resize-y"
+                />
+              </div>
+
               <button type="submit" disabled={loading} className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] text-white font-extrabold text-xs uppercase tracking-wider hover:opacity-95 shadow-glow-primary flex items-center justify-center gap-2 disabled:opacity-50">
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} Send Message
               </button>
