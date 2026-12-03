@@ -1,58 +1,180 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import confetti from 'canvas-confetti';
-import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, Loader2, Sparkles } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+const WEB3FORMS_ACCESS_KEY = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
+const EMAILJS_SERVICE_ID = (import.meta.env.VITE_EMAILJS_SERVICE_ID || '').trim();
+const EMAILJS_TEMPLATE_ID = (import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '').trim();
+const EMAILJS_PUBLIC_KEY = (import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '').trim();
 
+const hasWeb3FormsConfig = Boolean(WEB3FORMS_ACCESS_KEY);
 const hasEmailJsConfig = Boolean(
   EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY
 );
 
-async function sendViaFormSubmit({ name, email, subject, message, honey }) {
-  const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(personalInfo.email)}`;
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify({
-      name,
-      email,
-      _replyto: email,
-      _subject: subject || `New Portfolio Message from ${name}`,
-      message,
-      _template: 'table',
-      _honey: honey,
-    }),
+const REQUEST_TIMEOUT_MS = 12000;
+
+async function sendViaWeb3Forms({ name, email, subject, message, honey }) {
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      signal: controller.signal,
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        name,
+        email,
+        replyto: email,
+        from_name: 'Sai Saketh Portfolio',
+        subject: subject || `New Portfolio Message from ${name}`,
+        message,
+        botcheck: Boolean(honey),
+      }),
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || 'Unable to deliver your message right now.');
+    }
+  } catch (err) {
+    if (err?.name === 'AbortError') {
+      throw new Error('Request timed out. Please try again or use the direct email link below.');
+    }
+    throw err;
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
+}
+
+async function sendViaEmailJs({ name, email, subject, message }) {
+  let timeoutId;
+  const timeoutPromise = new Promise((_, reject) => {
+    timeoutId = window.setTimeout(() => {
+      reject(new Error('Email service timed out. Please try again or use the direct email link below.'));
+    }, REQUEST_TIMEOUT_MS);
   });
 
-  const data = await response.json().catch(() => ({}));
-  const succeeded = response.ok && data.success !== false && data.success !== 'false';
-  if (!succeeded) {
-    throw new Error(data.message || 'Unable to deliver your message right now.');
+  try {
+    await Promise.race([
+      emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: name,
+          from_email: email,
+          reply_to: email,
+          subject: subject || `New Portfolio Message from ${name}`,
+          message,
+          to_email: personalInfo.email,
+        },
+        EMAILJS_PUBLIC_KEY
+      ),
+      timeoutPromise,
+    ]);
+  } finally {
+    window.clearTimeout(timeoutId);
   }
 }
 
 export default function Contact() {
-  const formRef = useRef();
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '', honey: '' });
+  const formRef = useRef(null);
+  const successDialogRef = useRef(null);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+    honey: '',
+  });
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null);
+  const [successOpen, setSuccessOpen] = useState(false);
+  const [lastSenderName, setLastSenderName] = useState('');
 
-  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+  // Sync native <dialog> popup state with showModal().
+  useEffect(() => {
+    const dialog = successDialogRef.current;
+    if (!dialog) return;
+
+    if (successOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!successOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [successOpen]);
+
+  // Progressive-enhancement light-dismiss fallback when <dialog closedby> is unsupported.
+  useEffect(() => {
+    const dialog = successDialogRef.current;
+    if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return undefined;
+
+    const isOutside = (e) => {
+      const rect = dialog.getBoundingClientRect();
+      return (
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom
+      );
+    };
+
+    let pressedOutside = false;
+    const onPointerDown = (e) => {
+      pressedOutside = isOutside(e);
+    };
+    const onPointerUp = (e) => {
+      if (pressedOutside && isOutside(e)) {
+        dialog.close();
+      }
+      pressedOutside = false;
+    };
+
+    dialog.addEventListener('pointerdown', onPointerDown);
+    dialog.addEventListener('pointerup', onPointerUp);
+    return () => {
+      dialog.removeEventListener('pointerdown', onPointerDown);
+      dialog.removeEventListener('pointerup', onPointerUp);
+    };
+  }, []);
+
+  const handleChange = (e) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
 
   const buildMailtoHref = () => {
-    const mailSubject = encodeURIComponent(formData.subject || `Portfolio Contact from ${formData.name || 'Visitor'}`);
+    const mailSubject = encodeURIComponent(
+      formData.subject || `Portfolio Contact from ${formData.name || 'Visitor'}`
+    );
     const mailBody = encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
     );
     return `mailto:${personalInfo.email}?subject=${mailSubject}&body=${mailBody}`;
+  };
+
+  const handleSuccessClose = () => {
+    if (successDialogRef.current) {
+      successDialogRef.current.returnValue = '';
+    }
+    setSuccessOpen(false);
   };
 
   const handleSubmit = async (e) => {
@@ -67,37 +189,41 @@ export default function Contact() {
       return;
     }
 
+    if (!hasWeb3FormsConfig && !hasEmailJsConfig) {
+      setStatus({
+        type: 'error',
+        text: 'Email delivery key is not configured yet (VITE_WEB3FORMS_ACCESS_KEY). You can send directly using your email app below.',
+        showMailtoFallback: true,
+      });
+      return;
+    }
+
     setLoading(true);
     setStatus(null);
 
     try {
-      if (hasEmailJsConfig) {
-        await emailjs.send(
-          EMAILJS_SERVICE_ID,
-          EMAILJS_TEMPLATE_ID,
-          {
-            from_name: trimmedName,
-            from_email: trimmedEmail,
-            reply_to: trimmedEmail,
-            subject: trimmedSubject || `New Portfolio Message from ${trimmedName}`,
-            message: trimmedMessage,
-            to_email: personalInfo.email,
-          },
-          EMAILJS_PUBLIC_KEY
-        );
-      } else {
-        await sendViaFormSubmit({
+      if (hasWeb3FormsConfig) {
+        await sendViaWeb3Forms({
           name: trimmedName,
           email: trimmedEmail,
           subject: trimmedSubject,
           message: trimmedMessage,
           honey: formData.honey,
         });
+      } else {
+        await sendViaEmailJs({
+          name: trimmedName,
+          email: trimmedEmail,
+          subject: trimmedSubject,
+          message: trimmedMessage,
+        });
       }
 
       confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+      setLastSenderName(trimmedName);
       setStatus({ type: 'success', text: 'Message sent successfully! I will respond shortly.' });
       setFormData({ name: '', email: '', subject: '', message: '', honey: '' });
+      setSuccessOpen(true);
     } catch (err) {
       setStatus({
         type: 'error',
@@ -176,7 +302,7 @@ export default function Contact() {
                 tabIndex={-1}
                 aria-hidden="true"
                 autoComplete="off"
-                className="sr-only"
+                className="hidden"
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -194,7 +320,7 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="Your Name"
                     required
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-base sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1]"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1]"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -213,7 +339,7 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="you@example.com"
                     required
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-base sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1]"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1]"
                   />
                 </div>
               </div>
@@ -230,7 +356,7 @@ export default function Contact() {
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder="Project inquiry, internship, or feedback"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-base sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1]"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1]"
                 />
               </div>
 
@@ -247,17 +373,61 @@ export default function Contact() {
                   onChange={handleChange}
                   placeholder="Write your message here..."
                   required
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-base sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1] resize-y"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1] resize-y"
                 />
               </div>
 
               <button type="submit" disabled={loading} className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] text-white font-extrabold text-xs uppercase tracking-wider hover:opacity-95 shadow-glow-primary flex items-center justify-center gap-2 disabled:opacity-50">
-                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} Send Message
+                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                <span>{loading ? 'Sending Message...' : 'Send Message'}</span>
               </button>
             </form>
           </div>
         </div>
       </div>
+
+      {/* Native modal popup confirming message delivery */}
+      <dialog
+        ref={successDialogRef}
+        closedby="any"
+        aria-labelledby="contact-success-title"
+        onClose={handleSuccessClose}
+        data-lenis-prevent
+        className="w-[calc(100%-2rem)] max-w-md m-auto p-0 rounded-3xl bg-white border border-slate-200 shadow-2xl text-slate-900"
+      >
+        <div className="p-6 sm:p-8 text-center space-y-5 relative">
+          <button
+            type="button"
+            onClick={() => successDialogRef.current?.close()}
+            aria-label="Close confirmation popup"
+            className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 hover:bg-slate-200 transition-colors"
+          >
+            <X className="w-4 h-4" />
+          </button>
+
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
+            <CheckCircle2 className="w-8 h-8" />
+          </div>
+
+          <div className="space-y-2">
+            <h1 id="contact-success-title" className="text-2xl font-black font-display text-slate-900">
+              Message Sent!
+            </h1>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Thank you{lastSenderName ? `, ${lastSenderName}` : ''}! Your message has been sent to Sai Saketh. I will reply within 12 hours.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            autoFocus
+            onClick={() => successDialogRef.current?.close()}
+            className="w-full py-3 rounded-xl bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] text-white font-bold text-xs uppercase tracking-wider hover:opacity-95 shadow-glow-primary"
+          >
+            Done
+          </button>
+        </div>
+      </dialog>
     </section>
   );
 }
