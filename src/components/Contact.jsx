@@ -190,9 +190,10 @@ export default function Contact() {
     }
 
     if (!hasWeb3FormsConfig && !hasEmailJsConfig) {
+      console.warn('Contact form: set VITE_WEB3FORMS_ACCESS_KEY (or VITE_EMAILJS_*) in .env / hosting env vars.');
       setStatus({
         type: 'error',
-        text: 'Email delivery key is not configured yet (VITE_WEB3FORMS_ACCESS_KEY). You can send directly using your email app below.',
+        text: 'Direct form delivery is not active yet. Please send your message using your email app below.',
         showMailtoFallback: true,
       });
       return;
