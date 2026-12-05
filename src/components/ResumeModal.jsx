@@ -302,10 +302,7 @@ export default function ResumeModal({ isOpen, onClose }) {
           </div>
 
           {/* Bottom Download CTA */}
-          <div className="pt-4 border-t border-[#1B4332]/15 dark:border-[#2D6A4F]/40 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">
-              Ready for offline review (ATS-friendly 1-page PDF)
-            </p>
+          <div className="pt-4 border-t border-[#1B4332]/15 dark:border-[#2D6A4F]/40 flex justify-end">
             <a
               href={personalInfo.resumeUrl}
               download="Sai_Saketh_Resume.pdf"
