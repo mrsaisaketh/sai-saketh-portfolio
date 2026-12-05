@@ -240,55 +240,55 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 relative z-10 bg-slate-50/90">
+    <section id="contact" className="py-24 relative z-10 bg-slate-50/90 dark:bg-slate-900/40 border-t border-slate-200/60 dark:border-slate-800/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-mono text-[#6366F1] shadow-sm"><Mail className="w-3.5 h-3.5" /> GET IN TOUCH</motion.div>
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="text-3xl sm:text-5xl font-black font-display text-slate-900 tracking-tight">Let's Build Something <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366F1] to-[#8B5CF6]">Extraordinary Together</span></motion.h2>
-          <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="text-slate-600 text-base leading-relaxed">Have a project in mind, internship offer, or technical query? Send a message directly.</motion.p>
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-[#6366F1] dark:text-indigo-400 shadow-sm"><Mail className="w-3.5 h-3.5" /> GET IN TOUCH</motion.div>
+          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="text-3xl sm:text-5xl font-black font-display text-slate-900 dark:text-white tracking-tight">Let's Build Something <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366F1] to-[#8B5CF6]">Extraordinary Together</span></motion.h2>
+          <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="text-slate-600 dark:text-slate-300 text-base leading-relaxed">Have a project in mind, internship offer, or technical query? Send a message directly.</motion.p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-8 rounded-3xl bg-white border border-slate-200 backdrop-blur-xl space-y-6 shadow-card-soft">
-              <div><h3 className="text-2xl font-extrabold text-slate-900 font-display">Contact Info</h3><p className="text-slate-500 text-sm mt-1">Reach out via email, phone, or LinkedIn.</p></div>
+            <div className="p-8 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 backdrop-blur-xl space-y-6 shadow-card-soft">
+              <div><h3 className="text-2xl font-extrabold text-slate-900 dark:text-white font-display">Contact Info</h3><p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Reach out via email, phone, or LinkedIn.</p></div>
               <div className="space-y-4">
-                <a href={`mailto:${personalInfo.email}`} className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 group">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#6366F1] shadow-sm"><Mail className="w-4 h-4" /></div>
-                  <div><p className="text-[10px] font-mono text-slate-400 uppercase">Email</p><p className="text-xs font-semibold text-slate-800 group-hover:text-[#6366F1]">{personalInfo.email}</p></div>
+                <a href={`mailto:${personalInfo.email}`} className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 group transition-colors hover:border-[#6366F1]/40">
+                  <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#6366F1] dark:text-indigo-400 shadow-sm"><Mail className="w-4 h-4" /></div>
+                  <div><p className="text-[10px] font-mono text-slate-400 uppercase">Email</p><p className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#6366F1] dark:group-hover:text-indigo-400">{personalInfo.email}</p></div>
                 </a>
-                <a href={`tel:${personalInfo.phone}`} className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 group">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#8B5CF6] shadow-sm"><Phone className="w-4 h-4" /></div>
-                  <div><p className="text-[10px] font-mono text-slate-400 uppercase">Phone</p><p className="text-xs font-semibold text-slate-800 group-hover:text-[#8B5CF6]">{personalInfo.phone}</p></div>
+                <a href={`tel:${personalInfo.phone}`} className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 group transition-colors hover:border-[#8B5CF6]/40">
+                  <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#8B5CF6] dark:text-violet-400 shadow-sm"><Phone className="w-4 h-4" /></div>
+                  <div><p className="text-[10px] font-mono text-slate-400 uppercase">Phone</p><p className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#8B5CF6] dark:group-hover:text-violet-400">{personalInfo.phone}</p></div>
                 </a>
-                <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#6366F1] shadow-sm"><MapPin className="w-4 h-4" /></div>
-                  <div><p className="text-[10px] font-mono text-slate-400 uppercase">Location</p><p className="text-xs font-semibold text-slate-800">{personalInfo.location}</p></div>
+                <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
+                  <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#6366F1] dark:text-indigo-400 shadow-sm"><MapPin className="w-4 h-4" /></div>
+                  <div><p className="text-[10px] font-mono text-slate-400 uppercase">Location</p><p className="text-xs font-semibold text-slate-800 dark:text-slate-200">{personalInfo.location}</p></div>
                 </div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#6366F1]/10 to-[#8B5CF6]/10 border border-[#6366F1]/20">
-                <p className="text-xs text-slate-700 flex items-center gap-2"><Sparkles className="w-4 h-4 text-[#6366F1] shrink-0" /> Response SLA: Within 12 hours.</p>
+              <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#6366F1]/10 to-[#8B5CF6]/10 border border-[#6366F1]/25">
+                <p className="text-xs text-slate-700 dark:text-slate-200 flex items-center gap-2"><Sparkles className="w-4 h-4 text-[#6366F1] dark:text-indigo-400 shrink-0" /> Response SLA: Within 12 hours.</p>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <form ref={formRef} onSubmit={handleSubmit} method="POST" aria-labelledby="contact-form-heading" className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 backdrop-blur-xl space-y-5 shadow-card-soft">
-              <h3 id="contact-form-heading" className="text-2xl font-extrabold text-slate-900 font-display">Send A Message</h3>
+            <form ref={formRef} onSubmit={handleSubmit} method="POST" aria-labelledby="contact-form-heading" className="p-8 sm:p-10 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 backdrop-blur-xl space-y-5 shadow-card-soft">
+              <h3 id="contact-form-heading" className="text-2xl font-extrabold text-slate-900 dark:text-white font-display">Send A Message</h3>
               {status && (
                 <div
                   role={status.type === 'error' ? 'alert' : 'status'}
                   aria-live="polite"
-                  className={`p-3.5 rounded-xl text-xs font-medium flex flex-col gap-2 ${status.type === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'}`}
+                  className={`p-3.5 rounded-xl text-xs font-medium flex flex-col gap-2 ${status.type === 'success' ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800'}`}
                 >
                   <div className="flex items-center gap-2.5">
-                    {status.type === 'success' ? <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> : <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />}
+                    {status.type === 'success' ? <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" /> : <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />}
                     <span>{status.text}</span>
                   </div>
                   {status.showMailtoFallback && (
                     <a
                       href={buildMailtoHref()}
-                      className="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100/60 transition-colors"
+                      className="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-semibold hover:bg-rose-100/60 dark:hover:bg-rose-900/40 transition-colors"
                     >
                       <Mail className="w-3.5 h-3.5" />
                       <span>Open Email App to Send Directly</span>
@@ -311,7 +311,7 @@ export default function Contact() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700">
+                  <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Your Name <span aria-hidden="true" className="text-rose-500">*</span>
                   </label>
                   <input
@@ -324,11 +324,11 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="Your Name"
                     required
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1]"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1]"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700">
+                  <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Your Email <span aria-hidden="true" className="text-rose-500">*</span>
                   </label>
                   <input
@@ -343,13 +343,13 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="you@example.com"
                     required
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1]"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1]"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="contact-subject" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="contact-subject" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Subject
                 </label>
                 <input
@@ -360,12 +360,12 @@ export default function Contact() {
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder="Project inquiry, internship, or feedback"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1]"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Message <span aria-hidden="true" className="text-rose-500">*</span>
                 </label>
                 <textarea
@@ -377,7 +377,7 @@ export default function Contact() {
                   onChange={handleChange}
                   placeholder="Write your message here..."
                   required
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1] resize-y"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1] resize-y"
                 />
               </div>
 
@@ -397,27 +397,27 @@ export default function Contact() {
         aria-labelledby="contact-success-title"
         onClose={handleSuccessClose}
         data-lenis-prevent
-        className="w-[calc(100%-2rem)] max-w-md m-auto p-0 rounded-3xl bg-white border border-slate-200 shadow-2xl text-slate-900"
+        className="w-[calc(100%-2rem)] max-w-md m-auto p-0 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl text-slate-900 dark:text-slate-100"
       >
         <div className="p-6 sm:p-8 text-center space-y-5 relative">
           <button
             type="button"
             onClick={() => successDialogRef.current?.close()}
             aria-label="Close confirmation popup"
-            className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 hover:bg-slate-200 transition-colors"
+            className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
 
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
             <CheckCircle2 className="w-8 h-8" />
           </div>
 
           <div className="space-y-2">
-            <h1 id="contact-success-title" className="text-2xl font-black font-display text-slate-900">
+            <h1 id="contact-success-title" className="text-2xl font-black font-display text-slate-900 dark:text-white">
               Message Sent Successfully!
             </h1>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Thank you{lastSenderName ? `, ${lastSenderName}` : ''}! Your message has been sent to Sai Saketh. I will reply within 12 hours.
             </p>
           </div>

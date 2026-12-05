@@ -238,20 +238,20 @@ export default function OwnerAnalyticsModal({ isOpen, onClose }) {
       aria-labelledby="owner-analytics-title"
       onClose={handleDialogClose}
       data-lenis-prevent
-      className="w-[calc(100%-2rem)] max-w-3xl max-h-[90vh] m-auto p-0 rounded-3xl bg-white border border-slate-200 shadow-2xl text-slate-900 overflow-y-auto"
+      className="w-[calc(100%-2rem)] max-w-3xl max-h-[90vh] m-auto p-0 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl text-slate-900 dark:text-slate-100 overflow-y-auto"
     >
       <div className="p-6 sm:p-8 space-y-6">
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
+        <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6366F1] to-[#8B5CF6] text-white flex items-center justify-center shadow-glow-primary shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h1 id="owner-analytics-title" className="text-xl sm:text-2xl font-extrabold font-display text-slate-900">
+              <h1 id="owner-analytics-title" className="text-xl sm:text-2xl font-extrabold font-display text-slate-900 dark:text-white">
                 Owner Visitor Analytics
               </h1>
-              <p className="text-xs font-mono text-slate-500">
+              <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
                 Private telemetry · Visible to {OWNER_EMAIL} only
               </p>
             </div>
@@ -261,7 +261,7 @@ export default function OwnerAnalyticsModal({ isOpen, onClose }) {
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Close analytics dialog"
-            className="p-2 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-colors"
+            className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -292,16 +292,16 @@ export default function OwnerAnalyticsModal({ isOpen, onClose }) {
           </div>
         ) : !user ? (
           <div className="max-w-md mx-auto space-y-5 py-2">
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3 text-xs text-slate-600">
-              <Lock className="w-4 h-4 text-[#6366F1] shrink-0 mt-0.5" />
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-start gap-3 text-xs text-slate-600 dark:text-slate-300">
+              <Lock className="w-4 h-4 text-[#6366F1] dark:text-indigo-400 shrink-0 mt-0.5" />
               <p>
-                Visitor counts are protected by Cloud Firestore Security Rules. Sign in as <strong className="text-slate-900">{OWNER_EMAIL}</strong> to view your metrics.
+                Visitor counts are protected by Cloud Firestore Security Rules. Sign in as <strong className="text-slate-900 dark:text-white">{OWNER_EMAIL}</strong> to view your metrics.
               </p>
             </div>
 
             {authError && (
-              <div role="alert" className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <div role="alert" className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                 <span>{authError}</span>
               </div>
             )}
@@ -310,21 +310,21 @@ export default function OwnerAnalyticsModal({ isOpen, onClose }) {
               type="button"
               onClick={handleGoogleSignIn}
               disabled={authLoading}
-              className="w-full py-3 px-4 rounded-xl bg-slate-900 text-white font-semibold text-xs hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white font-semibold text-xs hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {authLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               <span>Sign In with Google</span>
             </button>
 
             <div className="relative flex items-center py-1">
-              <div className="flex-grow border-t border-slate-200" />
+              <div className="flex-grow border-t border-slate-200 dark:border-slate-700" />
               <span className="px-3 text-[10px] font-mono uppercase text-slate-400">or email & password</span>
-              <div className="flex-grow border-t border-slate-200" />
+              <div className="flex-grow border-t border-slate-200 dark:border-slate-700" />
             </div>
 
             <form onSubmit={handleEmailSignIn} className="space-y-4">
               <div className="space-y-1.5">
-                <label htmlFor="owner-email" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="owner-email" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Owner Email
                 </label>
                 <input
@@ -336,12 +336,12 @@ export default function OwnerAnalyticsModal({ isOpen, onClose }) {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#6366F1]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#6366F1]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="owner-password" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="owner-password" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Password
                 </label>
                 <div className="relative">
@@ -353,13 +353,13 @@ export default function OwnerAnalyticsModal({ isOpen, onClose }) {
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#6366F1]"
+                    className="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#6366F1]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -378,14 +378,14 @@ export default function OwnerAnalyticsModal({ isOpen, onClose }) {
         ) : (
           <div className="space-y-6">
             {/* Owner Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-              <div className="flex items-center gap-2 text-xs text-slate-700">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span className="font-medium">{user.email}</span>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 cursor-pointer select-none">
+                <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-200 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={ignoreMyBrowser}
@@ -399,7 +399,7 @@ export default function OwnerAnalyticsModal({ isOpen, onClose }) {
                   type="button"
                   onClick={loadAnalytics}
                   disabled={loadingStats}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-slate-700 hover:border-[#6366F1] hover:text-[#6366F1] transition-colors disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:border-[#6366F1] hover:text-[#6366F1] transition-colors disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${loadingStats ? 'animate-spin' : ''}`} />
                   <span>Refresh</span>
@@ -408,7 +408,7 @@ export default function OwnerAnalyticsModal({ isOpen, onClose }) {
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-rose-600 hover:bg-rose-50 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Sign Out</span>
@@ -417,50 +417,50 @@ export default function OwnerAnalyticsModal({ isOpen, onClose }) {
             </div>
 
             {statsError && (
-              <div role="alert" className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <div role="alert" className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                 <span>{statsError}</span>
               </div>
             )}
 
             {/* KPI Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-              <div className="p-4 rounded-2xl bg-gradient-to-br from-[#6366F1]/10 to-[#8B5CF6]/10 border border-[#6366F1]/20">
-                <div className="flex items-center justify-between text-xs font-medium text-slate-600 mb-1.5">
+              <div className="p-4 rounded-2xl bg-gradient-to-br from-[#6366F1]/10 to-[#8B5CF6]/10 border border-[#6366F1]/25">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                   <span>Unique Members</span>
-                  <Users className="w-4 h-4 text-[#6366F1]" />
+                  <Users className="w-4 h-4 text-[#6366F1] dark:text-indigo-400" />
                 </div>
-                <p className="text-2xl font-black font-display text-slate-900">
+                <p className="text-2xl font-black font-display text-slate-900 dark:text-white">
                   {loadingStats && !analytics ? '—' : (analytics?.uniqueMembers ?? 0).toLocaleString()}
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <div className="flex items-center justify-between text-xs font-medium text-slate-600 mb-1.5">
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                   <span>Total Visits</span>
-                  <Eye className="w-4 h-4 text-[#8B5CF6]" />
+                  <Eye className="w-4 h-4 text-[#8B5CF6] dark:text-violet-400" />
                 </div>
-                <p className="text-2xl font-black font-display text-slate-900">
+                <p className="text-2xl font-black font-display text-slate-900 dark:text-white">
                   {loadingStats && !analytics ? '—' : (analytics?.totalVisits ?? 0).toLocaleString()}
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <div className="flex items-center justify-between text-xs font-medium text-slate-600 mb-1.5">
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                   <span>Today</span>
-                  <Calendar className="w-4 h-4 text-emerald-600" />
+                  <Calendar className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 </div>
-                <p className="text-2xl font-black font-display text-slate-900">
+                <p className="text-2xl font-black font-display text-slate-900 dark:text-white">
                   {loadingStats && !analytics ? '—' : (analytics?.todayVisits ?? 0).toLocaleString()}
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <div className="flex items-center justify-between text-xs font-medium text-slate-600 mb-1.5">
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                   <span>Last 7 Days</span>
-                  <TrendingUp className="w-4 h-4 text-[#6366F1]" />
+                  <TrendingUp className="w-4 h-4 text-[#6366F1] dark:text-indigo-400" />
                 </div>
-                <p className="text-2xl font-black font-display text-slate-900">
+                <p className="text-2xl font-black font-display text-slate-900 dark:text-white">
                   {loadingStats && !analytics ? '—' : (analytics?.weekVisits ?? 0).toLocaleString()}
                 </p>
               </div>
@@ -468,30 +468,30 @@ export default function OwnerAnalyticsModal({ isOpen, onClose }) {
 
             {/* Recent Visit Activity */}
             <div className="space-y-2.5">
-              <h2 className="text-xs font-mono uppercase tracking-wider text-slate-500">
+              <h2 className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Recent Visit Sessions (Latest 25)
               </h2>
 
               {loadingStats && !analytics ? (
-                <div className="py-8 flex items-center justify-center gap-2 text-xs text-slate-500">
+                <div className="py-8 flex items-center justify-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                   <Loader2 className="w-4 h-4 animate-spin text-[#6366F1]" />
                   <span>Loading visitor logs…</span>
                 </div>
               ) : analytics?.recentVisits?.length ? (
-                <div className="border border-slate-200 rounded-2xl overflow-hidden divide-y divide-slate-100 max-h-64 overflow-y-auto">
+                <div className="border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden divide-y divide-slate-100 dark:divide-slate-800 max-h-64 overflow-y-auto">
                   {analytics.recentVisits.map((visit) => (
                     <div
                       key={visit.id}
-                      className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs bg-white hover:bg-slate-50"
+                      className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <DeviceIcon type={visit.deviceType} />
-                        <span className="font-mono text-slate-800 truncate">{visit.path}</span>
-                        <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-mono truncate max-w-[180px]">
+                        <span className="font-mono text-slate-800 dark:text-slate-200 truncate">{visit.path}</span>
+                        <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-mono truncate max-w-[180px]">
                           {visit.referrer}
                         </span>
                       </div>
-                      <div className="flex items-center gap-3 text-[11px] font-mono text-slate-500 shrink-0">
+                      <div className="flex items-center gap-3 text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">
                         {visit.screen && <span>{visit.screen}</span>}
                         <span>{formatVisitTime(visit.visitedAt)}</span>
                       </div>
@@ -499,7 +499,7 @@ export default function OwnerAnalyticsModal({ isOpen, onClose }) {
                   ))}
                 </div>
               ) : (
-                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500">
+                <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center text-xs text-slate-500 dark:text-slate-400">
                   No visits recorded yet.
                 </div>
               )}

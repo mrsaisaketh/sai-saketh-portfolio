@@ -5,7 +5,7 @@ import { Points, PointMaterial } from '@react-three/drei';
 function Starfield(props) {
   const ref = useRef();
   const [positions, colors] = useMemo(() => {
-    const count = 1800;
+    const count = 1400;
     const pos = new Float32Array(count * 3);
     const cols = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
@@ -22,15 +22,15 @@ function Starfield(props) {
 
   useFrame((_, delta) => {
     if (ref.current) {
-      ref.current.rotation.x -= delta / 15;
-      ref.current.rotation.y -= delta / 20;
+      ref.current.rotation.x -= delta / 18;
+      ref.current.rotation.y -= delta / 22;
     }
   });
 
   return (
     <group rotation={[0, 0, Math.PI / 4]}>
       <Points ref={ref} positions={positions} colors={colors} stride={3} frustumCulled={false} {...props}>
-        <PointMaterial transparent vertexColors size={0.035} sizeAttenuation depthWrite={false} opacity={0.65} />
+        <PointMaterial transparent vertexColors size={0.032} sizeAttenuation depthWrite={false} opacity={0.55} />
       </Points>
     </group>
   );
@@ -41,7 +41,7 @@ function FloatingOrb() {
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
     if (meshRef.current) {
-      meshRef.current.position.y = Math.sin(t / 2) * 0.3;
+      meshRef.current.position.y = Math.sin(t / 2) * 0.25;
       meshRef.current.rotation.x = Math.sin(t / 4);
       meshRef.current.rotation.y = Math.cos(t / 4);
     }
@@ -57,15 +57,22 @@ function FloatingOrb() {
 
 export default function BackgroundCanvas() {
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
       <Canvas camera={{ position: [0, 0, 5], fov: 60 }} dpr={[1, 2]}>
         <ambientLight intensity={0.8} />
         <Starfield />
         <FloatingOrb />
       </Canvas>
-      <div className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-[#6366F1]/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[700px] h-[700px] bg-[#8B5CF6]/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute inset-0 opacity-[0.04] pointer-events-none" style={{ backgroundImage: `linear-gradient(#0F172A 1px, transparent 1px), linear-gradient(90deg, #0F172A 1px, transparent 1px)`, backgroundSize: '40px 40px' }} />
+      <div className="absolute top-[-12%] left-[-10%] w-[620px] h-[620px] bg-[#6366F1]/12 dark:bg-[#6366F1]/20 rounded-full blur-[140px]" />
+      <div className="absolute bottom-[-12%] right-[-10%] w-[700px] h-[700px] bg-[#8B5CF6]/12 dark:bg-[#8B5CF6]/20 rounded-full blur-[160px]" />
+      <div
+        className="absolute inset-0 opacity-[0.035] dark:opacity-[0.06]"
+        style={{
+          backgroundImage:
+            'radial-gradient(currentColor 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+        }}
+      />
     </div>
   );
 }

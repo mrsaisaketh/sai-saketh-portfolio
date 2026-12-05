@@ -4,6 +4,17 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var savedScheme = localStorage.getItem('color-scheme');
+        if (savedScheme === 'light' || savedScheme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+        }
+        var isDark = savedScheme === 'dark' || (!savedScheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', Boolean(isDark));
+      } catch (e) {}
+    </script>
     <meta name="description" content="Sai Saketh - Full-Stack Developer, Generative AI & ML Specialist, Cybersecurity & Blockchain Enthusiast. Winner of Ideathon and Coordinator at Hack With Vizag." />
     <meta name="keywords" content="Sai Saketh, Portfolio, Full-Stack Developer, Generative AI, React, Node.js, WebRTC, OpenCV, CertiGuard, Doctorly, NSRIT" />
     <meta name="author" content="Sai Saketh" />
@@ -20,7 +31,7 @@
 
     <title>Sai Saketh | Portfolio - Developer & AI Specialist</title>
   </head>
-  <body class="bg-[#F8FAFC] text-slate-900 selection:bg-[#6366F1]/20 selection:text-[#6366F1] overflow-x-hidden font-sans antialiased">
+  <body class="bg-[#F8FAFC] dark:bg-[#070B14] text-slate-900 dark:text-slate-100 selection:bg-[#6366F1]/20 selection:text-[#6366F1] overflow-x-hidden font-sans antialiased transition-colors duration-300">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
