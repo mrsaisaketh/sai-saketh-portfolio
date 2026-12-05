@@ -1,21 +1,14 @@
 import React from 'react';
-import { Github, Linkedin, Mail, Code2, ArrowUpRight } from 'lucide-react';
+import { Github, Linkedin, Mail, Code2 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
-
-const featuredProjects = [
-  { name: 'CertiGuard (AI & Blockchain)', href: '#projects' },
-  { name: 'NSRIT Bus Tracker (IoT)', href: '#projects' },
-  { name: 'Javers-AI (Voice Agent)', href: '#projects' },
-  { name: 'V-Mirror (Computer Vision)', href: '#projects' },
-];
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 bg-white dark:bg-[#07110C] border-t border-[#1B4332]/15 dark:border-[#2D6A4F]/40 py-14 overflow-hidden shadow-sm transition-colors duration-300">
+    <footer className="relative z-10 bg-white dark:bg-[#07110C] border-t border-[#1B4332]/15 dark:border-[#2D6A4F]/40 py-10 overflow-hidden shadow-sm transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-10">
-          {/* Brand & Socials */}
-          <div className="space-y-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          {/* Brand */}
+          <div className="space-y-2.5">
             <a href="#" className="inline-flex items-center gap-2.5 group">
               <div className="w-10 h-10 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] group-hover:border-[#52B788] transition-colors shadow-sm">
                 <Code2 className="w-5 h-5" />
@@ -33,54 +26,35 @@ export default function Footer() {
             <p className="text-slate-600 dark:text-slate-300 text-xs max-w-md leading-relaxed">
               Full-Stack Developer, Generative AI &amp; IoT Engineer building scalable web applications, computer vision pipelines, and blockchain security systems.
             </p>
-
-            <div className="flex items-center gap-2.5 pt-1">
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/50 text-[#D8F3DC] hover:text-white hover:border-[#52B788] transition-colors shadow-sm"
-                aria-label="GitHub"
-              >
-                <Github className="w-4 h-4" />
-              </a>
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/50 text-[#D8F3DC] hover:text-white hover:border-[#52B788] transition-colors shadow-sm"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="p-2.5 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/50 text-[#D8F3DC] hover:text-white hover:border-[#52B788] transition-colors shadow-sm"
-                aria-label="Email"
-              >
-                <Mail className="w-4 h-4" />
-              </a>
-            </div>
           </div>
 
-          {/* Featured Work */}
-          <div className="space-y-3.5">
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#1B4332] dark:text-[#74C69D]">
-              Featured Work
-            </h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-              {featuredProjects.map((item) => (
-                <li key={item.name}>
-                  <a
-                    href={item.href}
-                    className="hover:text-[#1B4332] dark:hover:text-[#74C69D] transition-colors inline-flex items-center gap-1.5"
-                  >
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#2D6A4F] dark:text-[#74C69D] shrink-0" />
-                    <span>{item.name}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+          {/* Social Links */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2.5 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/50 text-[#D8F3DC] hover:text-white hover:border-[#52B788] transition-colors shadow-sm"
+              aria-label="GitHub"
+            >
+              <Github className="w-4 h-4" />
+            </a>
+            <a
+              href={personalInfo.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2.5 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/50 text-[#D8F3DC] hover:text-white hover:border-[#52B788] transition-colors shadow-sm"
+              aria-label="LinkedIn"
+            >
+              <Linkedin className="w-4 h-4" />
+            </a>
+            <a
+              href={`mailto:${personalInfo.email}`}
+              className="p-2.5 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/50 text-[#D8F3DC] hover:text-white hover:border-[#52B788] transition-colors shadow-sm"
+              aria-label="Email"
+            >
+              <Mail className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </div>
