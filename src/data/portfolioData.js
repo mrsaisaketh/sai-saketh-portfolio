@@ -15,7 +15,7 @@ export const personalInfo = {
   location: "Visakhapatnam, Andhra Pradesh, India",
   github: "https://github.com/mrsaisaketh",
   linkedin: "https://www.linkedin.com/in/sai-saketh-2b97a6336",
-  website: "https://sai-saketh.vercel.app",
+  website: "https://mrsaisaketh.vercel.app",
   resumeUrl: "#resume",
   availableForHire: true,
 };
