@@ -14,6 +14,7 @@ import Projects from './components/Projects';
 import Achievements from './components/Achievements';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ResumeModal from './components/ResumeModal';
 
 const OwnerAnalyticsModal = lazy(() => import('./components/OwnerAnalyticsModal'));
 
@@ -26,6 +27,7 @@ function hasOwnerUrlTrigger() {
 export default function App() {
   const [ownerModalOpen, setOwnerModalOpen] = useState(() => hasOwnerUrlTrigger());
   const [mountOwnerModal, setMountOwnerModal] = useState(() => hasOwnerUrlTrigger());
+  const [resumeModalOpen, setResumeModalOpen] = useState(false);
 
   const openOwnerModal = useCallback(() => {
     setMountOwnerModal(true);
@@ -77,7 +79,7 @@ export default function App() {
         <ScrollProgress />
         <CustomCursor />
         <BackgroundCanvas />
-        <Navbar />
+        <Navbar onOpenResume={() => setResumeModalOpen(true)} />
         <main className="relative z-10">
           <Hero />
           <About />
@@ -88,6 +90,8 @@ export default function App() {
           <Contact />
         </main>
         <Footer onOwnerTrigger={openOwnerModal} />
+
+        <ResumeModal isOpen={resumeModalOpen} onClose={() => setResumeModalOpen(false)} />
 
         {mountOwnerModal && (
           <Suspense fallback={null}>

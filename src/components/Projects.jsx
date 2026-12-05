@@ -51,7 +51,7 @@ export default function Projects() {
             transition={{ delay: 0.16 }}
             className="text-slate-600 dark:text-slate-300 text-base leading-relaxed"
           >
-            Explore my core engineering projects spanning AI &amp; Blockchain verification, telemedicine platforms, computer vision, and DevOps systems.
+            Explore my core engineering projects spanning AI &amp; Blockchain verification, IoT &amp; mobile systems, computer vision, and DevOps platforms.
           </motion.p>
         </div>
 

@@ -18,6 +18,10 @@ import {
   SiOpencv,
   SiGithub,
   SiDocker,
+  SiCplusplus,
+  SiDart,
+  SiAndroidstudio,
+  SiReplit,
 } from 'react-icons/si';
 import { FaJava, FaServer, FaRobot, FaShieldAlt, FaCubes } from 'react-icons/fa';
 
@@ -42,6 +46,11 @@ const iconMap = {
   FaCubes,
   SiGithub,
   SiDocker,
+  SiCplusplus,
+  SiDart,
+  SiAndroidstudio,
+  SiReplit,
+  Cpu,
 };
 
 export default function Skills() {

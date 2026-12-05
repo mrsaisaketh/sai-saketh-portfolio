@@ -16,35 +16,35 @@ export const personalInfo = {
   github: "https://github.com/mrsaisaketh",
   linkedin: "https://www.linkedin.com/in/sai-saketh-2b97a6336",
   website: "https://mrsaisaketh.vercel.app",
-  resumeUrl: "#resume",
+  resumeUrl: "/Sai_Saketh_Resume.pdf",
   availableForHire: true,
 };
 
 export const stats = [
   { label: "Hackathons Participated", value: "10+", icon: "Trophy" },
   { label: "Ideathon Rank", value: "1st", suffix: " Winner", icon: "Award" },
-  { label: "Hackathon Participants Lead", value: "576+", icon: "Users" },
-  { label: "Key Projects Developed", value: "6+", icon: "Code2" },
+  { label: "Hackathon Participants Led", value: "576+", icon: "Users" },
+  { label: "Key Projects Developed", value: "7+", icon: "Code2" },
 ];
 
 export const internships = [
   {
-    company: "APSSDC",
-    role: "Cloud Computing & DevOps Intern",
-    duration: "3 Months",
+    company: "SHNOOR International LLC",
+    role: "Software Engineer Intern",
+    duration: "Jul 2026 – Nov 2026",
     type: "Internship",
-    description: "Gained practical knowledge of cloud infrastructure and DevOps workflows. Developed a Library Management System with automated deployment, user management, and version control integrations.",
+    description: "Worked on real-time company projects and built production web application features across multiple modules while adhering to organizational engineering standards.",
     highlights: [
-      "Gained practical experience with cloud infrastructure & CI/CD workflows",
-      "Developed an automated Library Management System as core project",
-      "Implemented user access management, automated data handling, and deployment reliability"
+      "Worked on real-time company projects and multi-module web applications",
+      "Contributed to engineering workflows aligned with company standards and code quality",
+      "Adapted quickly to production team practices and agile delivery cycles"
     ],
-    tech: ["Docker", "DevOps", "Python", "SQL", "Git", "Cloud Infrastructure"]
+    tech: ["React.js", "Node.js", "JavaScript", "Full-Stack", "Git"]
   },
   {
     company: "INFINIT Tech Solutions",
     role: "Generative AI Intern",
-    duration: "45 Days",
+    duration: "May 2026 – Jul 2026",
     type: "Internship",
     description: "Worked on cutting-edge real-time AI systems. Developed a real-time Virtual Trial Room (V-Mirror) model integrating pose estimation and computer vision APIs.",
     highlights: [
@@ -53,6 +53,19 @@ export const internships = [
       "Deepened technical mastery of generative AI models and computer vision pipelines"
     ],
     tech: ["Python", "Generative AI", "OpenCV", "API Integration", "Machine Learning"]
+  },
+  {
+    company: "APSSDC",
+    role: "Cloud Computing & DevOps Intern",
+    duration: "May 2025 – Jul 2025",
+    type: "Internship",
+    description: "Gained practical knowledge of cloud infrastructure and DevOps workflows. Developed a Library Management System with automated deployment, user management, and version control integrations.",
+    highlights: [
+      "Gained practical experience with cloud infrastructure & CI/CD workflows",
+      "Developed an automated Library Management System as core project",
+      "Implemented user access management, automated data handling, and deployment reliability"
+    ],
+    tech: ["Docker", "DevOps", "Python", "SQL", "Git", "Cloud Infrastructure"]
   }
 ];
 
@@ -169,6 +182,8 @@ export const skills = [
   // Languages
   { name: "Python", category: "languages", level: 90, icon: "SiPython", color: "#3776AB" },
   { name: "Java", category: "languages", level: 85, icon: "FaJava", color: "#007396" },
+  { name: "C++", category: "languages", level: 82, icon: "SiCplusplus", color: "#00599C" },
+  { name: "Dart", category: "languages", level: 78, icon: "SiDart", color: "#0175C2" },
   { name: "JavaScript (ES6+)", category: "languages", level: 90, icon: "SiJavascript", color: "#F7DF1E" },
   { name: "HTML5 / CSS3", category: "languages", level: 95, icon: "SiHtml5", color: "#E34F26" },
   { name: "SQL (MySQL / PHP)", category: "languages", level: 85, icon: "SiMysql", color: "#4479A1" },
@@ -178,11 +193,11 @@ export const skills = [
   { name: "Tailwind CSS", category: "frontend", level: 92, icon: "SiTailwindcss", color: "#06B6D4" },
   { name: "Framer Motion", category: "frontend", level: 88, icon: "SiFramer", color: "#0055FF" },
   { name: "AngularJS", category: "frontend", level: 75, icon: "SiAngular", color: "#DD0031" },
-  { name: "Flutter", category: "frontend", level: 70, icon: "SiFlutter", color: "#02569B" },
+  { name: "Flutter", category: "frontend", level: 76, icon: "SiFlutter", color: "#02569B" },
 
   // Backend & DB
   { name: "MongoDB", category: "backend", level: 85, icon: "SiMongodb", color: "#47A248" },
-  { name: "Node.js / Express", category: "backend", level: 82, icon: "SiNodedotjs", color: "#339933" },
+  { name: "Node.js / Express", category: "backend", level: 84, icon: "SiNodedotjs", color: "#339933" },
   { name: "WebRTC", category: "backend", level: 80, icon: "SiWebrtc", color: "#333333" },
   { name: "REST APIs", category: "backend", level: 88, icon: "FaServer", color: "#6C63FF" },
 
@@ -195,12 +210,16 @@ export const skills = [
   // Tools
   { name: "Git & GitHub", category: "tools", level: 90, icon: "SiGithub", color: "#181717" },
   { name: "Docker & DevOps", category: "tools", level: 78, icon: "SiDocker", color: "#2496ED" },
+  { name: "Android Studio", category: "tools", level: 80, icon: "SiAndroidstudio", color: "#3DDC84" },
+  { name: "Replit", category: "tools", level: 85, icon: "SiReplit", color: "#F26207" },
+  { name: "IoT & ESP32", category: "tools", level: 80, icon: "Cpu", color: "#2D6A4F" },
 ];
 
 export const projectCategories = [
   { id: "all", label: "All Projects" },
   { id: "ai", label: "AI & ML" },
   { id: "web", label: "Full-Stack Web" },
+  { id: "iot", label: "IoT & Mobile" },
   { id: "security", label: "Cybersecurity & Blockchain" },
 ];
 
@@ -224,17 +243,33 @@ export const projects = [
   {
     id: "javers-ai",
     title: "Javers-AI - Autonomous System Handling Agent",
-    shortDescription: "An AI-driven autonomous agent built for complete system handling, task automation, and intelligent execution.",
-    description: "Javers-AI is an intelligent system agent engineered in Python that handles automated system actions, command execution, and workflow orchestration using modern generative AI decision pipelines.",
+    shortDescription: "Voice-driven AI assistant that executes device software operations safely with explicit user permission.",
+    description: "Javers-AI is an intelligent voice-enabled AI application built with Python, Express.js, OpenCV, React.js, and Dart. It enables users to interact via voice commands to perform automated software-level system operations strictly under user permission.",
     category: "ai",
     featured: true,
     image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop",
-    tech: ["Python", "Generative AI", "AI Agents", "System Automation", "NLP"],
+    tech: ["Python", "Express.js", "OpenAI API", "OpenCV", "React.js", "Dart"],
     github: "https://github.com/mrsaisaketh/Javers-AI",
     highlights: [
-      "Autonomous agent architecture for system-level control & task execution",
-      "Natural language intent parsing for automated shell & system operations",
-      "Real-time decision processing and multi-tool orchestration"
+      "Voice-command intent parsing for hands-free software automation",
+      "Permission-gated execution ensuring safe user-approved operations",
+      "Multi-stack integration connecting Python AI pipelines with Express.js and React.js"
+    ]
+  },
+  {
+    id: "bus-tracking-system",
+    title: "NSRIT Bus Tracker - IoT GPS Bus-Tracking System",
+    shortDescription: "Hardware IoT GPS tracker built with ESP32 & GSM paired with the NSRIT Bus Tracker Flutter/React app.",
+    description: "An end-to-end IoT and mobile/web tracking solution. Built a real-time GPS hardware unit using an ESP32 microcontroller, GPS module, and GSM connector in C++, paired with the 'NSRIT Bus Tracker' companion application developed in Android Studio using Flutter, Dart, and React.js.",
+    category: "iot",
+    featured: true,
+    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1000&auto=format&fit=crop",
+    tech: ["C++", "ESP32", "GPS & GSM", "Flutter", "Dart", "React.js", "Android Studio"],
+    github: "https://github.com/mrsaisaketh",
+    highlights: [
+      "Custom ESP32 + GPS + GSM hardware unit transmitting live bus coordinates",
+      "Cross-platform 'NSRIT Bus Tracker' companion app built with Flutter & Dart in Android Studio",
+      "Real-time location visualization dashboard built with React.js"
     ]
   },
   {

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Code2, Send, Sun, Moon } from 'lucide-react';
+import { Menu, X, Code2, Send, Sun, Moon, FileText } from 'lucide-react';
 import { getResolvedScheme, subscribeThemeChanges, toggleColorScheme } from '../utils/theme';
 
 const navLinks = [
@@ -12,7 +12,7 @@ const navLinks = [
   { name: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onOpenResume }) {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('about');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -109,13 +109,20 @@ export default function Navbar() {
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
-          <div className="hidden md:flex items-center">
+          <div className="hidden md:flex items-center gap-2">
             <a
               href="#contact"
               className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] text-white font-bold text-xs uppercase tracking-wider hover:opacity-95 shadow-glow-primary flex items-center gap-2 transition-opacity"
             >
               <Send className="w-3.5 h-3.5" /> Hire / Contact
             </a>
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="px-4 py-2.5 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/60 text-[#D8F3DC] font-bold text-xs uppercase tracking-wider hover:bg-[#1B4332] hover:border-[#52B788] hover:text-white shadow-sm flex items-center gap-1.5 transition-colors"
+            >
+              <FileText className="w-3.5 h-3.5 text-[#74C69D]" /> Resume
+            </button>
           </div>
 
           <button
@@ -149,13 +156,25 @@ export default function Navbar() {
                   {link.name}
                 </a>
               ))}
-              <a
-                href="#contact"
-                onClick={() => setMenuOpen(false)}
-                className="mt-3 block w-full text-center py-3 rounded-xl bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] text-white font-bold text-sm shadow-glow-primary"
-              >
-                Get In Touch
-              </a>
+              <div className="grid grid-cols-2 gap-2.5 pt-2">
+                <a
+                  href="#contact"
+                  onClick={() => setMenuOpen(false)}
+                  className="text-center py-3 rounded-xl bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] text-white font-bold text-xs uppercase tracking-wider shadow-glow-primary flex items-center justify-center gap-1.5"
+                >
+                  <Send className="w-3.5 h-3.5" /> Contact
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenResume?.();
+                  }}
+                  className="text-center py-3 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/60 text-[#D8F3DC] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5"
+                >
+                  <FileText className="w-3.5 h-3.5 text-[#74C69D]" /> Resume
+                </button>
+              </div>
             </div>
           </motion.div>
         )}
