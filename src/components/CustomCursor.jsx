@@ -40,12 +40,12 @@ export default function CustomCursor() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed top-0 left-0 w-9 h-9 rounded-full border border-[#6366F1]/40 dark:border-indigo-400/50 bg-[#6366F1]/5 pointer-events-none z-50 hidden md:block"
+      className="fixed top-0 left-0 w-9 h-9 rounded-full border border-[#1B4332]/45 dark:border-[#52B788]/50 bg-[#1B4332]/5 pointer-events-none z-50 hidden md:block"
       animate={{
         x: pos.x - 18,
         y: pos.y - 18,
         scale: hovered ? 1.45 : 1,
-        borderColor: hovered ? 'rgba(139, 92, 246, 0.7)' : 'rgba(99, 102, 241, 0.35)',
+        borderColor: hovered ? 'rgba(27, 67, 50, 0.85)' : 'rgba(45, 106, 79, 0.42)',
       }}
       transition={{ type: 'spring', stiffness: 420, damping: 28, mass: 0.25 }}
     />

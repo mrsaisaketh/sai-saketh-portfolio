@@ -20,9 +20,9 @@ export default function About() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-[#6366F1] dark:text-indigo-400 shadow-sm"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B1913] border border-[#2D6A4F]/60 text-xs font-mono text-[#B7E4C7] shadow-sm"
           >
-            <Sparkles className="w-3.5 h-3.5" /> ABOUT ME &amp; BACKGROUND
+            <Sparkles className="w-3.5 h-3.5 text-[#74C69D]" /> ABOUT ME &amp; BACKGROUND
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -32,7 +32,7 @@ export default function About() {
             className="text-3xl sm:text-5xl font-black font-display text-slate-900 dark:text-white tracking-tight"
           >
             Engineering With Purpose &amp;{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366F1] to-[#8B5CF6]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1B4332] via-[#2D6A4F] to-[#40916C] dark:from-[#52B788] dark:to-[#95D5B2]">
               Innovation
             </span>
           </motion.h2>
@@ -55,18 +55,18 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
-              className="relative overflow-hidden p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 backdrop-blur-xl hover:border-[#6366F1]/50 transition-all group shadow-card-soft"
+              className="relative overflow-hidden p-6 rounded-2xl bg-white dark:bg-[#0B1913]/90 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 backdrop-blur-xl hover:border-[#2D6A4F]/60 transition-all group shadow-card-soft"
             >
-              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] opacity-70" />
-              <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#6366F1] dark:text-indigo-400 mb-4 group-hover:scale-110 transition-transform">
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#1B4332] via-[#2D6A4F] to-[#40916C] opacity-85" />
+              <div className="w-10 h-10 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] mb-4 group-hover:scale-110 transition-transform">
                 {i === 0 && <Trophy className="w-5 h-5" />}
-                {i === 1 && <Award className="w-5 h-5 text-[#8B5CF6] dark:text-violet-400" />}
+                {i === 1 && <Award className="w-5 h-5 text-[#95D5B2]" />}
                 {i === 2 && <Users className="w-5 h-5" />}
                 {i === 3 && <Code2 className="w-5 h-5" />}
               </div>
               <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white font-display">
                 {s.value}
-                <span className="text-[#6366F1] dark:text-indigo-400 text-xl">{s.suffix || ''}</span>
+                <span className="text-[#1B4332] dark:text-[#74C69D] text-xl">{s.suffix || ''}</span>
               </h3>
               <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">
                 {s.label}
@@ -77,9 +77,9 @@ export default function About() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-8 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 backdrop-blur-xl space-y-6 shadow-card-soft">
+            <div className="p-8 rounded-3xl bg-white dark:bg-[#0B1913]/90 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 backdrop-blur-xl space-y-6 shadow-card-soft">
               <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display flex items-center gap-2.5">
-                <span className="w-3 h-3 rounded-full bg-gradient-to-r from-[#6366F1] to-[#8B5CF6]" />
+                <span className="w-3 h-3 rounded-full bg-gradient-to-r from-[#1B4332] to-[#40916C]" />
                 <span>Personal Overview</span>
               </h3>
               <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
@@ -106,7 +106,7 @@ export default function About() {
             <div
               role="tablist"
               aria-label="Background details"
-              className="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm"
+              className="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-white dark:bg-[#0B1913]/90 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 shadow-sm"
             >
               {tabs.map((item) => {
                 const Icon = item.icon;
@@ -121,13 +121,13 @@ export default function About() {
                     className={`relative flex-1 min-w-[110px] py-3 px-3 rounded-xl text-xs font-mono uppercase transition-colors flex items-center justify-center gap-1.5 ${
                       activeTab
                         ? 'text-white font-bold'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-[#1B4332] dark:hover:text-[#74C69D]'
                     }`}
                   >
                     {activeTab && (
                       <motion.div
                         layoutId="aboutActiveTab"
-                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] shadow-glow-primary"
+                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] shadow-glow-primary"
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -145,14 +145,14 @@ export default function About() {
                     key={idx}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-3 shadow-card-soft"
+                    className="p-6 rounded-2xl bg-white dark:bg-[#0B1913]/90 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 space-y-3 shadow-card-soft"
                   >
-                    <div className="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-3">
+                    <div className="flex items-start justify-between gap-4 border-b border-[#1B4332]/10 dark:border-[#2D6A4F]/40 pb-3">
                       <div>
                         <h4 className="text-base font-bold text-slate-900 dark:text-white">{exp.role}</h4>
-                        <p className="text-xs text-[#6366F1] dark:text-indigo-400 font-medium">{exp.company}</p>
+                        <p className="text-xs text-[#2D6A4F] dark:text-[#74C69D] font-semibold">{exp.company}</p>
                       </div>
-                      <span className="px-2.5 py-1 text-xs font-mono rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                      <span className="px-2.5 py-1 text-xs font-mono rounded-full bg-[#0B1913] text-[#B7E4C7] border border-[#2D6A4F]/50 shrink-0">
                         {exp.duration}
                       </span>
                     </div>
@@ -161,7 +161,7 @@ export default function About() {
                       {exp.tech.map((t, i) => (
                         <span
                           key={i}
-                          className="px-2.5 py-0.5 text-[10px] font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700"
+                          className="px-2.5 py-0.5 text-[10px] font-mono rounded-md bg-[#F2F8F4] dark:bg-[#12291F] text-[#1B4332] dark:text-[#B7E4C7] border border-[#1B4332]/20 dark:border-[#2D6A4F]/60"
                         >
                           {t}
                         </span>
@@ -179,14 +179,14 @@ export default function About() {
                     key={idx}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-2.5 shadow-card-soft"
+                    className="p-6 rounded-2xl bg-white dark:bg-[#0B1913]/90 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 space-y-2.5 shadow-card-soft"
                   >
-                    <div className="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-3">
+                    <div className="flex items-start justify-between gap-4 border-b border-[#1B4332]/10 dark:border-[#2D6A4F]/40 pb-3">
                       <div>
                         <h4 className="text-base font-bold text-slate-900 dark:text-white">{edu.degree}</h4>
-                        <p className="text-xs text-[#8B5CF6] dark:text-violet-400 font-medium">{edu.institution}</p>
+                        <p className="text-xs text-[#2D6A4F] dark:text-[#74C69D] font-semibold">{edu.institution}</p>
                       </div>
-                      <span className="px-2.5 py-1 text-xs font-mono rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                      <span className="px-2.5 py-1 text-xs font-mono rounded-full bg-[#0B1913] text-[#B7E4C7] border border-[#2D6A4F]/50 shrink-0">
                         {edu.period}
                       </span>
                     </div>
@@ -203,14 +203,14 @@ export default function About() {
                     key={idx}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-2.5 shadow-card-soft"
+                    className="p-6 rounded-2xl bg-white dark:bg-[#0B1913]/90 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 space-y-2.5 shadow-card-soft"
                   >
-                    <div className="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-3">
+                    <div className="flex items-start justify-between gap-4 border-b border-[#1B4332]/10 dark:border-[#2D6A4F]/40 pb-3">
                       <div>
                         <h4 className="text-base font-bold text-slate-900 dark:text-white">{ach.title}</h4>
-                        <p className="text-xs text-[#6366F1] dark:text-indigo-400 font-medium">{ach.organization}</p>
+                        <p className="text-xs text-[#2D6A4F] dark:text-[#74C69D] font-semibold">{ach.organization}</p>
                       </div>
-                      <span className="px-2.5 py-1 text-xs font-mono rounded-full bg-[#6366F1]/10 text-[#6366F1] dark:text-indigo-300 shrink-0">
+                      <span className="px-2.5 py-1 text-xs font-mono rounded-full bg-[#0B1913] text-[#B7E4C7] border border-[#2D6A4F]/50 shrink-0">
                         {ach.badge}
                       </span>
                     </div>

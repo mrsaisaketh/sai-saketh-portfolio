@@ -11,11 +11,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        bgDark: '#F8FAFC',     // Light background
-        bgCard: '#FFFFFF',     // White card surface
-        primaryAccent: '#6366F1', // Indigo Accent
-        secondaryAccent: '#8B5CF6', // Violet Accent
-        mutedText: '#64748B',  // Slate muted text
+        bgDark: '#FFFFFF',         // Pure White background
+        bgCard: '#FFFFFF',         // White card surface
+        primaryAccent: '#1B4332',  // Mellow Green Dark Edition Primary
+        secondaryAccent: '#2D6A4F', // Mellow Green Dark Edition Secondary
+        mellowSage: '#40916C',     // Soft Mellow Sage Green
+        mutedText: '#64748B',      // Slate muted text
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
@@ -23,14 +24,14 @@ export default {
         display: ['Outfit', 'sans-serif'],
       },
       boxShadow: {
-        'glow-primary': '0 10px 30px -5px rgba(99, 102, 241, 0.25)',
-        'glow-purple': '0 10px 30px -5px rgba(139, 92, 246, 0.25)',
-        'card-soft': '0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 0 1px 1px rgba(0, 0, 0, 0.05)',
-        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+        'glow-primary': '0 10px 30px -5px rgba(27, 67, 50, 0.24)',
+        'glow-green': '0 10px 30px -5px rgba(45, 106, 79, 0.24)',
+        'card-soft': '0 10px 30px -5px rgba(15, 36, 25, 0.06), 0 0 1px 1px rgba(27, 67, 50, 0.08)',
+        'glass': '0 8px 32px 0 rgba(27, 67, 50, 0.08)',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'aurora-glow': 'radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.08), rgba(139, 92, 246, 0.08) 50%, transparent 80%)',
+        'aurora-glow': 'radial-gradient(circle at 50% 50%, rgba(27, 67, 50, 0.07), rgba(45, 106, 79, 0.06) 50%, transparent 80%)',
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',

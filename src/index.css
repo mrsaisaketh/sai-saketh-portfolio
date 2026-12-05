@@ -4,18 +4,18 @@
 @tailwind utilities;
 
 :root {
-  --surface-page-light: #f8fafc;
-  --surface-page-dark: #070b14;
+  --surface-page-light: #ffffff;
+  --surface-page-dark: #07110c;
   --surface-card-light: #ffffff;
-  --surface-card-dark: #0f172a;
-  --text-primary-light: #0f172a;
-  --text-primary-dark: #f1f5f9;
-  --brand-accent-light: #6366f1;
-  --brand-accent-dark: #818cf8;
-  --scrollbar-track-light: #f1f5f9;
-  --scrollbar-track-dark: #0f172a;
-  --scrollbar-thumb-light: #94a3b8;
-  --scrollbar-thumb-dark: #475569;
+  --surface-card-dark: #0c1b14;
+  --text-primary-light: #0f1f17;
+  --text-primary-dark: #edf7f1;
+  --brand-accent-light: #1b4332;
+  --brand-accent-dark: #52b788;
+  --scrollbar-track-light: #f1f7f4;
+  --scrollbar-track-dark: #0c1b14;
+  --scrollbar-thumb-light: #2d6a4f;
+  --scrollbar-thumb-dark: #40916c;
 
   --surface-page: var(--surface-page-light);
   --surface-card: var(--surface-card-light);

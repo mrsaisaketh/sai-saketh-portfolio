@@ -12,9 +12,9 @@ export default function Achievements() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-[#6366F1] dark:text-indigo-400 shadow-sm"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B1913] border border-[#2D6A4F]/60 text-xs font-mono text-[#B7E4C7] shadow-sm"
           >
-            <Trophy className="w-3.5 h-3.5" /> RECOGNITIONS &amp; LEADERSHIP
+            <Trophy className="w-3.5 h-3.5 text-[#74C69D]" /> RECOGNITIONS &amp; LEADERSHIP
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -24,7 +24,7 @@ export default function Achievements() {
             className="text-3xl sm:text-5xl font-black font-display text-slate-900 dark:text-white tracking-tight"
           >
             Hackathon Wins &amp;{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366F1] to-[#8B5CF6]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1B4332] via-[#2D6A4F] to-[#40916C] dark:from-[#52B788] dark:to-[#95D5B2]">
               Event Management
             </span>
           </motion.h2>
@@ -48,26 +48,26 @@ export default function Achievements() {
               viewport={{ once: true }}
               transition={{ duration: 0.35, delay: idx * 0.07 }}
               whileHover={{ y: -5 }}
-              className="p-7 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 backdrop-blur-xl hover:border-[#6366F1]/50 transition-all shadow-card-soft hover:shadow-glow-primary flex flex-col justify-between group"
+              className="p-7 rounded-3xl bg-white dark:bg-[#0B1913]/90 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 backdrop-blur-xl hover:border-[#2D6A4F]/60 transition-all shadow-card-soft hover:shadow-glow-primary flex flex-col justify-between group"
             >
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#6366F1] group-hover:scale-110 transition-transform">
+                  <div className="w-11 h-11 rounded-2xl bg-[#0B1913] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] group-hover:scale-110 transition-transform">
                     {idx === 0 ? (
-                      <Trophy className="w-5 h-5 text-amber-500" />
+                      <Trophy className="w-5 h-5 text-[#95D5B2]" />
                     ) : (
-                      <Users className="w-5 h-5 text-[#8B5CF6] dark:text-violet-400" />
+                      <Users className="w-5 h-5 text-[#74C69D]" />
                     )}
                   </div>
-                  <span className="px-3 py-1 text-xs font-mono font-bold rounded-full bg-[#6366F1]/10 text-[#6366F1] dark:text-indigo-300 border border-[#6366F1]/30">
+                  <span className="px-3 py-1 text-xs font-mono font-bold rounded-full bg-[#0B1913] text-[#B7E4C7] border border-[#2D6A4F]/60">
                     {item.badge}
                   </span>
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white font-display group-hover:text-[#6366F1] dark:group-hover:text-indigo-400 transition-colors">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white font-display group-hover:text-[#1B4332] dark:group-hover:text-[#74C69D] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[#8B5CF6] dark:text-violet-400 font-medium">
+                  <p className="text-xs text-[#2D6A4F] dark:text-[#74C69D] font-semibold">
                     {item.organization}
                   </p>
                 </div>
@@ -75,9 +75,9 @@ export default function Achievements() {
                   {item.description}
                 </p>
               </div>
-              <div className="pt-4 mt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+              <div className="pt-4 mt-5 border-t border-[#1B4332]/10 dark:border-[#2D6A4F]/40 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
                 <span>YEAR: {item.date}</span>
-                <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
+                <span className="flex items-center gap-1 text-[#1B4332] dark:text-[#74C69D] font-semibold">
                   <CheckCircle2 className="w-3.5 h-3.5" /> VERIFIED
                 </span>
               </div>

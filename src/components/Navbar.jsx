@@ -50,18 +50,18 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'py-3 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm'
+          ? 'py-3 bg-white/85 dark:bg-[#07110C]/85 backdrop-blur-xl border-b border-[#1B4332]/15 dark:border-[#1B4332]/50 shadow-sm'
           : 'py-5 bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         <a href="#" className="flex items-center gap-2.5 group shrink-0">
-          <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center group-hover:border-[#6366F1] transition-colors shadow-sm">
-            <Code2 className="w-5 h-5 text-[#6366F1] dark:text-indigo-400" />
+          <div className="w-10 h-10 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/60 flex items-center justify-center group-hover:border-[#52B788] transition-colors shadow-sm">
+            <Code2 className="w-5 h-5 text-[#74C69D]" />
           </div>
           <div className="flex flex-col">
-            <span className="font-display font-extrabold text-lg tracking-wider text-slate-900 dark:text-white group-hover:text-[#6366F1] dark:group-hover:text-indigo-400 transition-colors">
-              SAI <span className="text-[#6366F1] dark:text-indigo-400">SAKETH</span>
+            <span className="font-display font-extrabold text-lg tracking-wider text-slate-900 dark:text-white group-hover:text-[#1B4332] dark:group-hover:text-[#74C69D] transition-colors">
+              SAI <span className="text-[#1B4332] dark:text-[#52B788]">SAKETH</span>
             </span>
             <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 tracking-widest uppercase">
               Full-Stack &amp; AI
@@ -71,7 +71,7 @@ export default function Navbar() {
 
         <nav
           aria-label="Primary"
-          className="hidden lg:flex items-center gap-1 bg-white/90 dark:bg-slate-900/85 p-1.5 rounded-full border border-slate-200/90 dark:border-slate-800 backdrop-blur-md shadow-sm"
+          className="hidden lg:flex items-center gap-1 bg-white/95 dark:bg-[#0B1913]/90 p-1.5 rounded-full border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 backdrop-blur-md shadow-sm"
         >
           {navLinks.map((link) => {
             const isActive = active === link.href.substring(1);
@@ -81,14 +81,14 @@ export default function Navbar() {
                 href={link.href}
                 className={`relative px-4 py-2 text-sm font-medium transition-colors rounded-full ${
                   isActive
-                    ? 'text-slate-900 dark:text-white font-semibold'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'text-white font-semibold'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-[#1B4332] dark:hover:text-[#74C69D]'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeNavTab"
-                    className="absolute inset-0 bg-slate-100 dark:bg-slate-800 border border-slate-300/70 dark:border-slate-700 rounded-full z-0"
+                    className="absolute inset-0 bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] border border-[#2D6A4F] rounded-full z-0 shadow-sm"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -104,7 +104,7 @@ export default function Navbar() {
             onClick={handleToggleTheme}
             aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="p-2.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-[#6366F1] hover:text-[#6366F1] dark:hover:text-indigo-400 transition-colors shadow-sm"
+            className="p-2.5 rounded-xl bg-white dark:bg-[#0B1913] border border-[#1B4332]/20 dark:border-[#2D6A4F]/60 text-[#1B4332] dark:text-[#74C69D] hover:border-[#1B4332] hover:bg-[#F2F8F4] dark:hover:bg-[#12291F] transition-colors shadow-sm"
           >
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
@@ -112,7 +112,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center">
             <a
               href="#contact"
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] text-white font-bold text-xs uppercase tracking-wider hover:opacity-95 shadow-glow-primary flex items-center gap-2 transition-opacity"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] text-white font-bold text-xs uppercase tracking-wider hover:opacity-95 shadow-glow-primary flex items-center gap-2 transition-opacity"
             >
               <Send className="w-3.5 h-3.5" /> Hire / Contact
             </a>
@@ -121,7 +121,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="lg:hidden p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 shadow-sm"
+            className="lg:hidden p-2.5 rounded-xl bg-white dark:bg-[#0B1913] border border-[#1B4332]/20 dark:border-[#2D6A4F]/60 text-[#1B4332] dark:text-[#74C69D] shadow-sm"
             aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
           >
@@ -136,7 +136,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl border-b border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg"
+            className="lg:hidden bg-white/95 dark:bg-[#07110C]/95 backdrop-blur-2xl border-b border-[#1B4332]/15 dark:border-[#2D6A4F]/50 overflow-hidden shadow-lg"
           >
             <div className="px-6 py-5 space-y-2">
               {navLinks.map((link) => (
@@ -144,7 +144,7 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="block text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#6366F1] dark:hover:text-indigo-400 py-2.5 border-b border-slate-100 dark:border-slate-800/80"
+                  className="block text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#1B4332] dark:hover:text-[#74C69D] py-2.5 border-b border-[#1B4332]/10 dark:border-[#1B4332]/40"
                 >
                   {link.name}
                 </a>
@@ -152,7 +152,7 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setMenuOpen(false)}
-                className="mt-3 block w-full text-center py-3 rounded-xl bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] text-white font-bold text-sm shadow-glow-primary"
+                className="mt-3 block w-full text-center py-3 rounded-xl bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] text-white font-bold text-sm shadow-glow-primary"
               >
                 Get In Touch
               </a>

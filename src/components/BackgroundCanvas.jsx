@@ -12,10 +12,23 @@ function Starfield(props) {
       pos[i * 3] = (Math.random() - 0.5) * 15;
       pos[i * 3 + 1] = (Math.random() - 0.5) * 15;
       pos[i * 3 + 2] = (Math.random() - 0.5) * 15;
-      const isIndigo = Math.random() > 0.45;
-      cols[i * 3] = isIndigo ? 0.38 : 0.54;
-      cols[i * 3 + 1] = isIndigo ? 0.40 : 0.36;
-      cols[i * 3 + 2] = isIndigo ? 0.94 : 0.96;
+      const paletteChoice = Math.random();
+      if (paletteChoice > 0.6) {
+        // Deep Mellow Forest (#1B4332)
+        cols[i * 3] = 0.11;
+        cols[i * 3 + 1] = 0.26;
+        cols[i * 3 + 2] = 0.20;
+      } else if (paletteChoice > 0.25) {
+        // Mellow Pine (#2D6A4F)
+        cols[i * 3] = 0.18;
+        cols[i * 3 + 1] = 0.42;
+        cols[i * 3 + 2] = 0.31;
+      } else {
+        // Mellow Sage (#40916C)
+        cols[i * 3] = 0.25;
+        cols[i * 3 + 1] = 0.57;
+        cols[i * 3 + 2] = 0.42;
+      }
     }
     return [pos, cols];
   }, []);
@@ -30,7 +43,7 @@ function Starfield(props) {
   return (
     <group rotation={[0, 0, Math.PI / 4]}>
       <Points ref={ref} positions={positions} colors={colors} stride={3} frustumCulled={false} {...props}>
-        <PointMaterial transparent vertexColors size={0.032} sizeAttenuation depthWrite={false} opacity={0.55} />
+        <PointMaterial transparent vertexColors size={0.036} sizeAttenuation depthWrite={false} opacity={0.68} />
       </Points>
     </group>
   );
@@ -50,7 +63,7 @@ function FloatingOrb() {
   return (
     <mesh ref={meshRef} position={[2.5, 0, -2]}>
       <icosahedronGeometry args={[1.4, 2]} />
-      <meshBasicMaterial wireframe color="#6366F1" transparent opacity={0.12} />
+      <meshBasicMaterial wireframe color="#1B4332" transparent opacity={0.22} />
     </mesh>
   );
 }
@@ -63,10 +76,10 @@ export default function BackgroundCanvas() {
         <Starfield />
         <FloatingOrb />
       </Canvas>
-      <div className="absolute top-[-12%] left-[-10%] w-[620px] h-[620px] bg-[#6366F1]/12 dark:bg-[#6366F1]/20 rounded-full blur-[140px]" />
-      <div className="absolute bottom-[-12%] right-[-10%] w-[700px] h-[700px] bg-[#8B5CF6]/12 dark:bg-[#8B5CF6]/20 rounded-full blur-[160px]" />
+      <div className="absolute top-[-12%] left-[-10%] w-[620px] h-[620px] bg-[#2D6A4F]/[0.07] dark:bg-[#2D6A4F]/20 rounded-full blur-[140px]" />
+      <div className="absolute bottom-[-12%] right-[-10%] w-[700px] h-[700px] bg-[#1B4332]/[0.06] dark:bg-[#40916C]/15 rounded-full blur-[160px]" />
       <div
-        className="absolute inset-0 opacity-[0.035] dark:opacity-[0.06]"
+        className="absolute inset-0 text-[#1B4332] dark:text-[#74C69D] opacity-[0.045] dark:opacity-[0.07]"
         style={{
           backgroundImage:
             'radial-gradient(currentColor 1px, transparent 1px)',

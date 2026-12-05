@@ -73,7 +73,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#F8FAFC] dark:bg-[#070B14] text-slate-900 dark:text-slate-100 selection:bg-[#6366F1]/20 selection:text-[#6366F1] transition-colors duration-300">
+      <div className="relative min-h-screen bg-white dark:bg-[#07110C] text-slate-900 dark:text-slate-100 selection:bg-[#1B4332]/15 selection:text-[#1B4332] dark:selection:bg-[#52B788]/20 dark:selection:text-[#95D5B2] transition-colors duration-300">
         <ScrollProgress />
         <CustomCursor />
         <BackgroundCanvas />

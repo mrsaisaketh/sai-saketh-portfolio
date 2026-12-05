@@ -56,9 +56,9 @@ export default function Skills() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-[#6366F1] dark:text-indigo-400 shadow-sm"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B1913] border border-[#2D6A4F]/60 text-xs font-mono text-[#B7E4C7] shadow-sm"
           >
-            <Cpu className="w-3.5 h-3.5" /> TECHNICAL PROFICIENCY
+            <Cpu className="w-3.5 h-3.5 text-[#74C69D]" /> TECHNICAL PROFICIENCY
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -68,7 +68,7 @@ export default function Skills() {
             className="text-3xl sm:text-5xl font-black font-display text-slate-900 dark:text-white tracking-tight"
           >
             Languages, Tools &amp;{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366F1] to-[#8B5CF6]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1B4332] via-[#2D6A4F] to-[#40916C] dark:from-[#52B788] dark:to-[#95D5B2]">
               Framework Stack
             </span>
           </motion.h2>
@@ -94,13 +94,13 @@ export default function Skills() {
                 className={`relative px-4 py-2 rounded-full text-xs font-mono uppercase transition-colors ${
                   isSelected
                     ? 'text-white font-bold'
-                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-[#6366F1]/40 shadow-sm'
+                    : 'bg-white dark:bg-[#0B1913] text-slate-700 dark:text-slate-300 border border-[#1B4332]/20 dark:border-[#2D6A4F]/50 hover:border-[#2D6A4F] shadow-sm'
                 }`}
               >
                 {isSelected && (
                   <motion.div
                     layoutId="skillsActiveCategory"
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] shadow-glow-primary"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] shadow-glow-primary"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -123,30 +123,29 @@ export default function Skills() {
                   exit={{ opacity: 0, scale: 0.94 }}
                   transition={{ duration: 0.22, delay: idx * 0.02 }}
                   whileHover={{ y: -4 }}
-                  className="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 backdrop-blur-xl hover:border-[#6366F1]/50 transition-all shadow-card-soft group hover:shadow-glow-primary"
+                  className="p-5 rounded-2xl bg-white dark:bg-[#0B1913]/90 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 backdrop-blur-xl hover:border-[#2D6A4F]/60 transition-all shadow-card-soft group hover:shadow-glow-primary"
                 >
                   <div className="flex items-center justify-between mb-3.5">
                     <div
-                      className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xl transition-transform group-hover:scale-110"
-                      style={{ color: skill.color }}
+                      className="w-10 h-10 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/60 flex items-center justify-center text-xl text-[#74C69D] transition-transform group-hover:scale-110"
                     >
                       <Icon />
                     </div>
-                    <span className="text-xs font-mono font-bold text-[#6366F1] dark:text-indigo-400">
+                    <span className="text-xs font-mono font-bold text-[#1B4332] dark:text-[#74C69D]">
                       {skill.level}%
                     </span>
                   </div>
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display mb-2.5">
                     {skill.name}
                   </h3>
-                  <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden border border-slate-200/70 dark:border-slate-700">
+                  <div className="w-full h-1.5 bg-[#E8F3EC] dark:bg-[#12291F] rounded-full overflow-hidden border border-[#1B4332]/15 dark:border-[#2D6A4F]/40">
                     <motion.div
                       initial={{ width: 0 }}
                       whileInView={{ width: `${skill.level}%` }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.75 }}
                       className="h-full rounded-full"
-                      style={{ background: `linear-gradient(90deg, ${skill.color}, #6366F1)` }}
+                      style={{ background: 'linear-gradient(90deg, #1B4332, #40916C)' }}
                     />
                   </div>
                 </motion.div>

@@ -21,16 +21,16 @@ export default function Projects() {
   });
 
   return (
-    <section id="projects" className="py-24 relative z-10 bg-slate-50/80 dark:bg-slate-900/40 border-y border-slate-200/60 dark:border-slate-800/60">
+    <section id="projects" className="py-24 relative z-10 bg-white dark:bg-[#0B1711]/40 border-y border-[#1B4332]/10 dark:border-[#2D6A4F]/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-14">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-[#6366F1] dark:text-indigo-400 shadow-sm"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B1913] border border-[#2D6A4F]/60 text-xs font-mono text-[#B7E4C7] shadow-sm"
           >
-            <FolderGit2 className="w-3.5 h-3.5" /> FEATURED WORK &amp; PROJECTS
+            <FolderGit2 className="w-3.5 h-3.5 text-[#74C69D]" /> FEATURED WORK &amp; PROJECTS
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -40,7 +40,7 @@ export default function Projects() {
             className="text-3xl sm:text-5xl font-black font-display text-slate-900 dark:text-white tracking-tight"
           >
             Crafted With Precision &amp;{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366F1] to-[#8B5CF6]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1B4332] via-[#2D6A4F] to-[#40916C] dark:from-[#52B788] dark:to-[#95D5B2]">
               Modern Architectures
             </span>
           </motion.h2>
@@ -67,13 +67,13 @@ export default function Projects() {
                   className={`relative px-4 py-2 rounded-full text-xs font-mono uppercase transition-colors ${
                     isSelected
                       ? 'text-white font-bold'
-                      : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-[#6366F1]/40 shadow-sm'
+                      : 'bg-white dark:bg-[#0B1913] text-slate-700 dark:text-slate-300 border border-[#1B4332]/20 dark:border-[#2D6A4F]/50 hover:border-[#2D6A4F] shadow-sm'
                   }`}
                 >
                   {isSelected && (
                     <motion.div
                       layoutId="projectsActiveCategory"
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] shadow-glow-primary"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] shadow-glow-primary"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -84,21 +84,21 @@ export default function Projects() {
           </div>
 
           <search className="relative w-full md:w-72">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#2D6A4F] dark:text-[#74C69D] pointer-events-none" />
             <input
               type="search"
               aria-label="Search projects or technologies"
               placeholder="Search projects or tech..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full pl-10 pr-9 py-2.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 text-xs placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus:border-[#6366F1] shadow-sm"
+              className="w-full pl-10 pr-9 py-2.5 rounded-full bg-white dark:bg-[#0B1913] border border-[#1B4332]/20 dark:border-[#2D6A4F]/50 text-slate-800 dark:text-slate-100 text-xs placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332] focus:border-[#1B4332] shadow-sm"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-[#1B4332] dark:hover:text-[#74C69D]"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -107,7 +107,7 @@ export default function Projects() {
         </div>
 
         {filtered.length === 0 ? (
-          <div className="p-12 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-center space-y-3">
+          <div className="p-12 rounded-3xl bg-white dark:bg-[#0B1913]/90 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 text-center space-y-3">
             <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
               No projects match "{query}"
             </p>
@@ -117,7 +117,7 @@ export default function Projects() {
                 setCat('all');
                 setQuery('');
               }}
-              className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-mono text-[#6366F1] dark:text-indigo-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              className="px-4 py-2 rounded-xl bg-[#0B1913] text-xs font-mono text-[#B7E4C7] hover:bg-[#1B4332] transition-colors"
             >
               Reset filters
             </button>
@@ -134,7 +134,7 @@ export default function Projects() {
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.28, delay: idx * 0.05 }}
                   whileHover={{ y: -5 }}
-                  className="group relative rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 backdrop-blur-xl overflow-hidden shadow-card-soft hover:border-[#6366F1]/50 hover:shadow-glow-primary transition-all flex flex-col justify-between"
+                  className="group relative rounded-3xl bg-white dark:bg-[#0B1913]/90 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 backdrop-blur-xl overflow-hidden shadow-card-soft hover:border-[#2D6A4F]/60 hover:shadow-glow-primary transition-all flex flex-col justify-between"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <img
@@ -143,14 +143,14 @@ export default function Projects() {
                       loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-white dark:from-slate-900 via-transparent to-transparent" />
-                    <span className="absolute top-4 left-4 px-3 py-1 text-[10px] font-mono font-semibold rounded-full bg-white/90 dark:bg-slate-900/90 text-[#6366F1] dark:text-indigo-400 border border-[#6366F1]/30 backdrop-blur-md shadow-sm">
+                    <div className="absolute inset-0 bg-gradient-to-t from-white dark:from-[#0B1913] via-transparent to-transparent" />
+                    <span className="absolute top-4 left-4 px-3 py-1 text-[10px] font-mono font-semibold rounded-full bg-[#0B1913]/95 text-[#B7E4C7] border border-[#2D6A4F]/60 backdrop-blur-md shadow-sm">
                       {project.category.toUpperCase()}
                     </span>
                     <button
                       type="button"
                       onClick={() => setSelected(project)}
-                      className="absolute top-4 right-4 p-2 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:text-[#6366F1] dark:hover:text-indigo-400 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity shadow-sm"
+                      className="absolute top-4 right-4 p-2 rounded-full bg-[#0B1913]/95 text-[#D8F3DC] border border-[#2D6A4F]/60 hover:text-white hover:border-[#52B788] opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity shadow-sm"
                       aria-label={`View details for ${project.title}`}
                     >
                       <Eye className="w-4 h-4" />
@@ -158,7 +158,7 @@ export default function Projects() {
                   </div>
                   <div className="p-6 sm:p-7 space-y-3.5 flex-1 flex flex-col justify-between">
                     <div className="space-y-1.5">
-                      <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display group-hover:text-[#6366F1] dark:group-hover:text-indigo-400 transition-colors">
+                      <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display group-hover:text-[#1B4332] dark:group-hover:text-[#74C69D] transition-colors">
                         <button
                           type="button"
                           onClick={() => setSelected(project)}
@@ -175,26 +175,26 @@ export default function Projects() {
                       {project.tech.map((t, i) => (
                         <span
                           key={i}
-                          className="px-2.5 py-0.5 text-[10px] font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700"
+                          className="px-2.5 py-0.5 text-[10px] font-mono rounded-md bg-[#F2F8F4] dark:bg-[#12291F] text-[#1B4332] dark:text-[#B7E4C7] border border-[#1B4332]/20 dark:border-[#2D6A4F]/60"
                         >
                           {t}
                         </span>
                       ))}
                     </div>
-                    <div className="flex items-center gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <div className="flex items-center gap-3 pt-3 border-t border-[#1B4332]/10 dark:border-[#2D6A4F]/40">
                       <button
                         type="button"
                         onClick={() => setSelected(project)}
-                        className="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-medium text-xs flex items-center justify-center gap-1.5 transition-colors"
+                        className="flex-1 py-2.5 px-3 rounded-xl bg-[#0B1913] hover:bg-[#1B4332] text-[#D8F3DC] font-medium text-xs flex items-center justify-center gap-1.5 transition-colors"
                       >
-                        <Eye className="w-3.5 h-3.5 text-[#6366F1] dark:text-indigo-400" /> View Details
+                        <Eye className="w-3.5 h-3.5 text-[#74C69D]" /> View Details
                       </button>
                       {project.github && (
                         <a
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors"
+                          className="p-2.5 rounded-xl bg-[#0B1913] hover:bg-[#1B4332] text-[#D8F3DC] border border-[#2D6A4F]/50 transition-colors"
                           aria-label={`${project.title} source code on GitHub`}
                         >
                           <Github className="w-4 h-4" />
