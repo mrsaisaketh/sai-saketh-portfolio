@@ -89,7 +89,7 @@ export default function App() {
           <Achievements />
           <Contact />
         </main>
-        <Footer onOwnerTrigger={openOwnerModal} />
+        <Footer onOwnerTrigger={openOwnerModal} onOpenResume={() => setResumeModalOpen(true)} />
 
         <ResumeModal isOpen={resumeModalOpen} onClose={() => setResumeModalOpen(false)} />
 
