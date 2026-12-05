@@ -2,15 +2,6 @@ import React from 'react';
 import { Github, Linkedin, Mail, Code2, ArrowUpRight } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
-const quickLinks = [
-  { name: 'About', href: '#about' },
-  { name: 'Services', href: '#services' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Achievements', href: '#achievements' },
-  { name: 'Contact', href: '#contact' },
-];
-
 const featuredProjects = [
   { name: 'CertiGuard (AI & Blockchain)', href: '#projects' },
   { name: 'NSRIT Bus Tracker (IoT)', href: '#projects' },
@@ -22,9 +13,9 @@ export default function Footer() {
   return (
     <footer className="relative z-10 bg-white dark:bg-[#07110C] border-t border-[#1B4332]/15 dark:border-[#2D6A4F]/40 py-14 overflow-hidden shadow-sm transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
-          {/* Column 1: Brand & Socials */}
-          <div className="lg:col-span-5 space-y-4">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-10">
+          {/* Brand & Socials */}
+          <div className="space-y-4">
             <a href="#" className="inline-flex items-center gap-2.5 group">
               <div className="w-10 h-10 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] group-hover:border-[#52B788] transition-colors shadow-sm">
                 <Code2 className="w-5 h-5" />
@@ -39,7 +30,7 @@ export default function Footer() {
               </div>
             </a>
 
-            <p className="text-slate-600 dark:text-slate-300 text-xs max-w-sm leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-300 text-xs max-w-md leading-relaxed">
               Full-Stack Developer, Generative AI &amp; IoT Engineer building scalable web applications, computer vision pipelines, and blockchain security systems.
             </p>
 
@@ -72,31 +63,12 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Navigation */}
-          <div className="lg:col-span-3 space-y-3.5">
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#1B4332] dark:text-[#74C69D]">
-              Navigation
-            </h3>
-            <nav aria-label="Footer navigation" className="flex flex-col gap-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-              {quickLinks.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className="hover:text-[#1B4332] dark:hover:text-[#74C69D] transition-colors inline-flex items-center gap-2"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2D6A4F] dark:bg-[#52B788]" />
-                  <span>{item.name}</span>
-                </a>
-              ))}
-            </nav>
-          </div>
-
-          {/* Column 3: Featured Work */}
-          <div className="lg:col-span-4 space-y-3.5">
+          {/* Featured Work */}
+          <div className="space-y-3.5">
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#1B4332] dark:text-[#74C69D]">
               Featured Work
             </h3>
-            <ul className="flex flex-col gap-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
               {featuredProjects.map((item) => (
                 <li key={item.name}>
                   <a
