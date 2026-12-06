@@ -2,14 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Code2, Send, Sun, Moon, FileText } from 'lucide-react';
 import { getResolvedScheme, subscribeThemeChanges, toggleColorScheme } from '../utils/theme';
+import { scrollToSection } from '../utils/lenis';
 
 const navLinks = [
-  { name: 'About', href: '#about' },
-  { name: 'Services', href: '#services' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Achievements', href: '#achievements' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'About', id: 'about' },
+  { name: 'Services', id: 'services' },
+  { name: 'Skills', id: 'skills' },
+  { name: 'Projects', id: 'projects' },
+  { name: 'Achievements', id: 'achievements' },
+  { name: 'Contact', id: 'contact' },
 ];
 
 export default function Navbar({ onOpenResume }) {
@@ -27,10 +28,9 @@ export default function Navbar({ onOpenResume }) {
       setScrolled(window.scrollY > 36);
       const scrollPos = window.scrollY + 200;
       for (const link of navLinks) {
-        const id = link.href.substring(1);
-        const el = document.getElementById(id);
+        const el = document.getElementById(link.id);
         if (el && scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
-          setActive(id);
+          setActive(link.id);
           break;
         }
       }
@@ -55,7 +55,11 @@ export default function Navbar({ onOpenResume }) {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        <a href="#" className="flex items-center gap-2.5 group shrink-0">
+        <button
+          type="button"
+          onClick={() => scrollToSection()}
+          className="flex items-center gap-2.5 group shrink-0 text-left"
+        >
           <div className="w-10 h-10 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/60 flex items-center justify-center group-hover:border-[#52B788] transition-colors shadow-sm">
             <Code2 className="w-5 h-5 text-[#74C69D]" />
           </div>
@@ -67,18 +71,19 @@ export default function Navbar({ onOpenResume }) {
               Full-Stack &amp; AI
             </span>
           </div>
-        </a>
+        </button>
 
         <nav
           aria-label="Primary"
           className="hidden lg:flex items-center gap-1 bg-white/95 dark:bg-[#0B1913]/90 p-1.5 rounded-full border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 backdrop-blur-md shadow-sm"
         >
           {navLinks.map((link) => {
-            const isActive = active === link.href.substring(1);
+            const isActive = active === link.id;
             return (
-              <a
+              <button
                 key={link.name}
-                href={link.href}
+                type="button"
+                onClick={() => scrollToSection(link.id)}
                 className={`relative px-4 py-2 text-sm font-medium transition-colors rounded-full ${
                   isActive
                     ? 'text-white font-semibold'
@@ -93,7 +98,7 @@ export default function Navbar({ onOpenResume }) {
                   />
                 )}
                 <span className="relative z-10">{link.name}</span>
-              </a>
+              </button>
             );
           })}
         </nav>
@@ -110,12 +115,13 @@ export default function Navbar({ onOpenResume }) {
           </button>
 
           <div className="hidden md:flex items-center gap-2">
-            <a
-              href="#contact"
+            <button
+              type="button"
+              onClick={() => scrollToSection('contact')}
               className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] text-white font-bold text-xs uppercase tracking-wider hover:opacity-95 shadow-glow-primary flex items-center gap-2 transition-opacity"
             >
               <Send className="w-3.5 h-3.5" /> Hire / Contact
-            </a>
+            </button>
             <button
               type="button"
               onClick={onOpenResume}
@@ -147,23 +153,29 @@ export default function Navbar({ onOpenResume }) {
           >
             <div className="px-6 py-5 space-y-2">
               {navLinks.map((link) => (
-                <a
+                <button
                   key={link.name}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="block text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#1B4332] dark:hover:text-[#74C69D] py-2.5 border-b border-[#1B4332]/10 dark:border-[#1B4332]/40"
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    scrollToSection(link.id);
+                  }}
+                  className="block w-full text-left text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#1B4332] dark:hover:text-[#74C69D] py-2.5 border-b border-[#1B4332]/10 dark:border-[#1B4332]/40"
                 >
                   {link.name}
-                </a>
+                </button>
               ))}
               <div className="grid grid-cols-2 gap-2.5 pt-2">
-                <a
-                  href="#contact"
-                  onClick={() => setMenuOpen(false)}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    scrollToSection('contact');
+                  }}
                   className="text-center py-3 rounded-xl bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] text-white font-bold text-xs uppercase tracking-wider shadow-glow-primary flex items-center justify-center gap-1.5"
                 >
                   <Send className="w-3.5 h-3.5" /> Contact
-                </a>
+                </button>
                 <button
                   type="button"
                   onClick={() => {

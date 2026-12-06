@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import MagneticButton from './MagneticButton';
+import { scrollToSection } from '../utils/lenis';
 
 const coreStack = ['React', 'Node.js', 'Python', 'Gen AI', 'WebRTC', 'Docker'];
 
@@ -106,12 +107,12 @@ export default function Hero() {
               transition={{ delay: 0.32 }}
               className="flex flex-wrap items-center gap-4 pt-2"
             >
-              <MagneticButton href="#projects">
+              <MagneticButton onClick={() => scrollToSection('projects')}>
                 <span className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] text-white font-bold text-sm tracking-wider uppercase shadow-glow-primary flex items-center gap-2 hover:opacity-95 transition-opacity">
                   Explore Projects <ArrowDownRight className="w-4 h-4" />
                 </span>
               </MagneticButton>
-              <MagneticButton href="#contact">
+              <MagneticButton onClick={() => scrollToSection('contact')}>
                 <span className="px-7 py-3.5 rounded-xl bg-white dark:bg-[#0B1913] border border-[#1B4332]/25 dark:border-[#2D6A4F]/60 text-[#1B4332] dark:text-[#D8F3DC] font-semibold text-sm shadow-sm hover:border-[#1B4332] hover:bg-[#F2F8F4] dark:hover:bg-[#12291F] flex items-center gap-2 transition-colors">
                   <Mail className="w-4 h-4 text-[#2D6A4F] dark:text-[#74C69D]" /> Contact Me
                 </span>

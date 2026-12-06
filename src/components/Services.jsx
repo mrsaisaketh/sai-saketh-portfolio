@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Layout, Server, Sparkles, ShieldCheck, Cloud, Globe, CheckCircle2, ArrowRight } from 'lucide-react';
 import { services } from '../data/portfolioData';
+import { scrollToSection } from '../utils/lenis';
 
 const iconMap = { Layout, Server, Sparkles, ShieldCheck, Cloud, Globe };
 
@@ -76,13 +77,14 @@ export default function Services() {
                   </ul>
                 </div>
 
-                <a
-                  href="#contact"
-                  className="pt-4 mt-5 border-t border-[#1B4332]/10 dark:border-[#2D6A4F]/40 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 group-hover:text-[#1B4332] dark:group-hover:text-[#74C69D] transition-colors"
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('contact')}
+                  className="w-full pt-4 mt-5 border-t border-[#1B4332]/10 dark:border-[#2D6A4F]/40 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 group-hover:text-[#1B4332] dark:group-hover:text-[#74C69D] transition-colors"
                 >
                   <span>DISCUSS PROJECT</span>
                   <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                </a>
+                </button>
               </motion.div>
             );
           })}

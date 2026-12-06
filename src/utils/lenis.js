@@ -1,5 +1,7 @@
 import Lenis from '@studio-freight/lenis';
 
+let activeLenis = null;
+
 export const initLenis = () => {
   const lenis = new Lenis({
     duration: 1.2,
@@ -13,11 +15,47 @@ export const initLenis = () => {
     infinite: false,
   });
 
+  activeLenis = lenis;
+  let rafId = null;
+
   function raf(time) {
     lenis.raf(time);
-    requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
   }
 
-  requestAnimationFrame(raf);
-  return lenis;
+  rafId = requestAnimationFrame(raf);
+
+  return {
+    destroy: () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+      if (activeLenis === lenis) {
+        activeLenis = null;
+      }
+      lenis.destroy();
+    },
+  };
+};
+
+export const scrollToSection = (sectionId) => {
+  if (typeof window === 'undefined') return;
+
+  if (!sectionId) {
+    if (activeLenis) {
+      activeLenis.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    return;
+  }
+
+  const target = document.getElementById(sectionId);
+  if (!target) return;
+
+  if (activeLenis) {
+    activeLenis.scrollTo(target);
+  } else {
+    target.scrollIntoView({ behavior: 'smooth' });
+  }
 };

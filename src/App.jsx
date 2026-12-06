@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, Suspense, lazy } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { initLenis } from './utils/lenis';
+import { initLenis, scrollToSection } from './utils/lenis';
 import { recordPortfolioVisit } from './services/visitorTracker';
 import BackgroundCanvas from './components/BackgroundCanvas';
 import CustomCursor from './components/CustomCursor';
@@ -49,6 +49,15 @@ export default function App() {
     const onHashChange = () => {
       if (hasOwnerUrlTrigger()) {
         openOwnerModal();
+        return;
+      }
+      const hash = window.location.hash;
+      if (hash && hash !== '#owner') {
+        const targetId = hash.slice(1);
+        if (targetId) {
+          scrollToSection(targetId);
+        }
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
       }
     };
 
@@ -70,6 +79,19 @@ export default function App() {
 
   useEffect(() => {
     const lenis = initLenis();
+
+    const stripSectionHash = () => {
+      const hash = window.location.hash;
+      if (hash && hash !== '#owner') {
+        const targetId = hash.slice(1);
+        if (targetId) {
+          scrollToSection(targetId);
+        }
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    };
+
+    stripSectionHash();
     return () => lenis.destroy();
   }, []);
 

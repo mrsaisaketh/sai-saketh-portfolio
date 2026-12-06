@@ -15,6 +15,7 @@ export default function MagneticButton({ children, className = '', onClick, href
   return (
     <Component
       ref={ref}
+      type={href ? undefined : 'button'}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setPos({ x: 0, y: 0 })}
       onClick={onClick}
