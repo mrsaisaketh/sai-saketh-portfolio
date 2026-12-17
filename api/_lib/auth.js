@@ -38,7 +38,7 @@ export function verifyCredentials(username, password) {
   const cleanPass = String(password || '').trim();
   if (!cleanUser || !cleanPass) return false;
 
-  if (!safeEqual(cleanUser, getExpectedUsername())) {
+  if (!safeEqual(cleanUser.toLowerCase(), getExpectedUsername().toLowerCase())) {
     return false;
   }
 
@@ -101,7 +101,7 @@ export function verifyAdminRequest(req) {
     if (!parsed?.sub || !parsed?.exp || parsed.exp < Date.now()) {
       return null;
     }
-    if (!safeEqual(parsed.sub, getExpectedUsername())) {
+    if (!safeEqual(String(parsed.sub).toLowerCase(), getExpectedUsername().toLowerCase())) {
       return null;
     }
     return { username: parsed.sub };

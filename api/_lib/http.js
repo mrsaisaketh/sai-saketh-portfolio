@@ -10,6 +10,13 @@ export function sendJson(res, statusCode, data, extraHeaders = {}) {
 }
 
 export async function readJsonBody(req, maxBytes = 4.5 * 1024 * 1024) {
+  if (typeof req.body === 'string') {
+    try {
+      return req.body ? JSON.parse(req.body) : {};
+    } catch {
+      throw Object.assign(new Error('Invalid JSON request body.'), { statusCode: 400 });
+    }
+  }
   if (req.body && typeof req.body === 'object') {
     return req.body;
   }
