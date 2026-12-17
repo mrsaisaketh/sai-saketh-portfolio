@@ -13,7 +13,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 const DEFAULT_WEB3FORMS_ACCESS_KEY = '1ac6eeac-ef87-4dd7-b3bc-2455f98a1645';
 const WEB3FORMS_ACCESS_KEY = (
@@ -68,7 +68,7 @@ async function sendViaWeb3Forms({ name, email, subject, message, honey }) {
   }
 }
 
-async function sendViaEmailJs({ name, email, subject, message }) {
+async function sendViaEmailJs({ name, email, subject, message, toEmail }) {
   let timeoutId;
   const timeoutPromise = new Promise((_, reject) => {
     timeoutId = window.setTimeout(() => {
@@ -87,7 +87,7 @@ async function sendViaEmailJs({ name, email, subject, message }) {
           reply_to: email,
           subject: subject || `New Portfolio Message from ${name}`,
           message,
-          to_email: personalInfo.email,
+          to_email: toEmail,
         },
         EMAILJS_PUBLIC_KEY
       ),
@@ -99,6 +99,7 @@ async function sendViaEmailJs({ name, email, subject, message }) {
 }
 
 export default function Contact() {
+  const { profile } = usePortfolio();
   const formRef = useRef(null);
   const successDialogRef = useRef(null);
   const [formData, setFormData] = useState({
@@ -170,7 +171,7 @@ export default function Contact() {
     const mailBody = encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
     );
-    return `mailto:${personalInfo.email}?subject=${mailSubject}&body=${mailBody}`;
+    return `mailto:${profile.email}?subject=${mailSubject}&body=${mailBody}`;
   };
 
   const handleSuccessClose = () => {
@@ -220,6 +221,7 @@ export default function Contact() {
           email: trimmedEmail,
           subject: trimmedSubject,
           message: trimmedMessage,
+          toEmail: profile.email,
         });
       }
 
@@ -253,17 +255,17 @@ export default function Contact() {
             <div className="p-8 rounded-3xl bg-white dark:bg-[#0B1913]/90 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 backdrop-blur-xl space-y-6 shadow-card-soft">
               <div><h3 className="text-2xl font-extrabold text-slate-900 dark:text-white font-display">Contact Info</h3><p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Reach out via email, phone, or LinkedIn.</p></div>
               <div className="space-y-4">
-                <a href={`mailto:${personalInfo.email}`} className="flex items-center gap-4 p-4 rounded-2xl bg-[#F2F8F4] dark:bg-[#12291F]/80 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 group transition-colors hover:border-[#2D6A4F]">
+                <a href={`mailto:${profile.email}`} className="flex items-center gap-4 p-4 rounded-2xl bg-[#F2F8F4] dark:bg-[#12291F]/80 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 group transition-colors hover:border-[#2D6A4F]">
                   <div className="w-10 h-10 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] shadow-sm"><Mail className="w-4 h-4" /></div>
-                  <div><p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase">Email</p><p className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#1B4332] dark:group-hover:text-[#74C69D]">{personalInfo.email}</p></div>
+                  <div><p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase">Email</p><p className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#1B4332] dark:group-hover:text-[#74C69D]">{profile.email}</p></div>
                 </a>
-                <a href={`tel:${personalInfo.phone}`} className="flex items-center gap-4 p-4 rounded-2xl bg-[#F2F8F4] dark:bg-[#12291F]/80 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 group transition-colors hover:border-[#2D6A4F]">
+                <a href={`tel:${profile.phone}`} className="flex items-center gap-4 p-4 rounded-2xl bg-[#F2F8F4] dark:bg-[#12291F]/80 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 group transition-colors hover:border-[#2D6A4F]">
                   <div className="w-10 h-10 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] shadow-sm"><Phone className="w-4 h-4" /></div>
-                  <div><p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase">Phone</p><p className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#1B4332] dark:group-hover:text-[#74C69D]">{personalInfo.phone}</p></div>
+                  <div><p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase">Phone</p><p className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#1B4332] dark:group-hover:text-[#74C69D]">{profile.phone}</p></div>
                 </a>
                 <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#F2F8F4] dark:bg-[#12291F]/80 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50">
                   <div className="w-10 h-10 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] shadow-sm"><MapPin className="w-4 h-4" /></div>
-                  <div><p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase">Location</p><p className="text-xs font-semibold text-slate-800 dark:text-slate-200">{personalInfo.location}</p></div>
+                  <div><p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase">Location</p><p className="text-xs font-semibold text-slate-800 dark:text-slate-200">{profile.location}</p></div>
                 </div>
               </div>
               <div className="p-3.5 rounded-2xl bg-[#0B1913] border border-[#2D6A4F]/60">

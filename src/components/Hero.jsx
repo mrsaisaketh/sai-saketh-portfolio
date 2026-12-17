@@ -13,18 +13,23 @@ import {
   Trophy,
   Cpu,
 } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 import MagneticButton from './MagneticButton';
 import { scrollToSection } from '../utils/lenis';
 
 const coreStack = ['React', 'Node.js', 'Python', 'Gen AI', 'WebRTC', 'Docker'];
 
 export default function Hero() {
+  const { profile } = usePortfolio();
   const [copied, setCopied] = useState(false);
+
+  const nameParts = String(profile.name || 'SAI SAKETH').trim().split(/\s+/);
+  const firstName = nameParts.length > 1 ? nameParts.slice(0, -1).join(' ') : nameParts[0];
+  const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : '';
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(personalInfo.email);
+      await navigator.clipboard.writeText(profile.email);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -37,17 +42,19 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           <div className="lg:col-span-7 space-y-7 text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0B1913] border border-[#2D6A4F]/60 text-xs font-mono text-[#B7E4C7] shadow-sm"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#52B788] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#52B788]" />
-              </span>
-              <span>Available for Full-Stack &amp; AI Roles</span>
-            </motion.div>
+            {profile.availableForHire && (
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0B1913] border border-[#2D6A4F]/60 text-xs font-mono text-[#B7E4C7] shadow-sm"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#52B788] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#52B788]" />
+                </span>
+                <span>Available for Full-Stack &amp; AI Roles</span>
+              </motion.div>
+            )}
 
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -59,11 +66,13 @@ export default function Hero() {
                 <Terminal className="w-4 h-4 text-[#1B4332] dark:text-[#52B788]" />
                 <span>Hello, World! I am</span>
               </p>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black font-display tracking-tight text-slate-900 dark:text-white leading-[0.98]">
-                SAI{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1B4332] via-[#2D6A4F] to-[#40916C] dark:from-[#52B788] dark:via-[#74C69D] dark:to-[#95D5B2]">
-                  SAKETH
-                </span>
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black font-display tracking-tight text-slate-900 dark:text-white leading-[0.98] uppercase">
+                {firstName}{' '}
+                {lastName && (
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1B4332] via-[#2D6A4F] to-[#40916C] dark:from-[#52B788] dark:via-[#74C69D] dark:to-[#95D5B2]">
+                    {lastName}
+                  </span>
+                )}
               </h1>
             </motion.div>
 
@@ -98,7 +107,7 @@ export default function Hero() {
               transition={{ delay: 0.24 }}
               className="text-slate-600 dark:text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed"
             >
-              {personalInfo.bio}
+              {profile.bio}
             </motion.p>
 
             <motion.div
@@ -130,7 +139,7 @@ export default function Hero() {
               </span>
               <div className="flex items-center gap-2.5">
                 <a
-                  href={personalInfo.github}
+                  href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2.5 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/50 text-[#D8F3DC] hover:text-white hover:border-[#52B788] shadow-sm transition-colors"
@@ -139,7 +148,7 @@ export default function Hero() {
                   <Github className="w-5 h-5" />
                 </a>
                 <a
-                  href={personalInfo.linkedin}
+                  href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2.5 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/50 text-[#D8F3DC] hover:text-white hover:border-[#52B788] shadow-sm transition-colors"
@@ -154,7 +163,7 @@ export default function Hero() {
                   aria-label="Copy email address"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-[#74C69D]" /> : <Copy className="w-3.5 h-3.5 text-[#74C69D]" />}
-                  <span>{copied ? 'Email copied!' : personalInfo.email}</span>
+                  <span>{copied ? 'Email copied!' : profile.email}</span>
                 </button>
               </div>
             </motion.div>
@@ -169,6 +178,24 @@ export default function Hero() {
             <div className="relative w-full max-w-md rounded-3xl bg-[#0B1913] border border-[#2D6A4F]/60 p-5 sm:p-6 shadow-2xl space-y-5 overflow-hidden text-[#E8F5EE]">
               <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-gradient-to-br from-[#2D6A4F]/35 to-[#40916C]/20 blur-2xl pointer-events-none" />
 
+              {profile.profilePhotoUrl && (
+                <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-[#12291F]/80 border border-[#2D6A4F]/50 relative z-10">
+                  <img
+                    src={profile.profilePhotoUrl}
+                    alt={profile.fullName}
+                    className="w-14 h-14 rounded-xl object-cover border-2 border-[#52B788]/70 shrink-0 shadow-sm"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-white font-display truncate">
+                      {profile.fullName}
+                    </p>
+                    <p className="text-[11px] font-mono text-[#95D5B2] truncate">
+                      {profile.title}
+                    </p>
+                  </div>
+                </div>
+              )}
+
               {/* Code Window */}
               <div className="rounded-2xl bg-[#06100C] text-[#D8F3DC] border border-[#1B4332] overflow-hidden shadow-inner">
                 <div className="flex items-center justify-between px-4 py-2.5 bg-[#0A1712] border-b border-[#1B4332]/80">
@@ -182,7 +209,7 @@ export default function Hero() {
 
                 <div className="p-4 font-mono text-xs leading-6 overflow-x-auto">
                   <p><span className="text-[#52B788]">const</span> <span className="text-[#B7E4C7]">developer</span> = &#123;</p>
-                  <p className="pl-4"><span className="text-[#74C69D]">name</span>: <span className="text-[#D8F3DC]">"{personalInfo.fullName}"</span>,</p>
+                  <p className="pl-4"><span className="text-[#74C69D]">name</span>: <span className="text-[#D8F3DC]">"{profile.fullName}"</span>,</p>
                   <p className="pl-4"><span className="text-[#74C69D]">degree</span>: <span className="text-[#D8F3DC]">"B.Tech CSE @ NSRIT"</span>,</p>
                   <p className="pl-4"><span className="text-[#74C69D]">focus</span>: [<span className="text-[#95D5B2]">"Full-Stack"</span>, <span className="text-[#95D5B2]">"Gen AI"</span>],</p>
                   <p className="pl-4"><span className="text-[#74C69D]">award</span>: <span className="text-[#95D5B2]">"1st Rank Ideathon"</span>,</p>

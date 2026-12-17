@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, Suspense, lazy } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { PortfolioProvider } from './context/PortfolioContext';
 import { initLenis, scrollToSection } from './utils/lenis';
 import { recordPortfolioVisit } from './services/visitorTracker';
 import BackgroundCanvas from './components/BackgroundCanvas';
@@ -17,6 +18,12 @@ import Footer from './components/Footer';
 import ResumeModal from './components/ResumeModal';
 
 const OwnerAnalyticsModal = lazy(() => import('./components/OwnerAnalyticsModal'));
+const AdminPage = lazy(() => import('./components/AdminPage'));
+
+function isAdminPath() {
+  if (typeof window === 'undefined') return false;
+  return window.location.pathname.replace(/\/+$/, '') === '/admin';
+}
 
 function hasOwnerUrlTrigger() {
   if (typeof window === 'undefined') return false;
@@ -25,9 +32,18 @@ function hasOwnerUrlTrigger() {
 }
 
 export default function App() {
+  const [isAdminRoute, setIsAdminRoute] = useState(() => isAdminPath());
   const [ownerModalOpen, setOwnerModalOpen] = useState(() => hasOwnerUrlTrigger());
   const [mountOwnerModal, setMountOwnerModal] = useState(() => hasOwnerUrlTrigger());
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
+
+  const navigateHome = useCallback(() => {
+    if (window.location.pathname !== '/') {
+      window.history.pushState(null, '', '/');
+    }
+    setIsAdminRoute(false);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
 
   const openOwnerModal = useCallback(() => {
     setMountOwnerModal(true);
@@ -42,8 +58,18 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    recordPortfolioVisit();
+    const onPopState = () => {
+      setIsAdminRoute(isAdminPath());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  useEffect(() => {
+    if (!isAdminRoute) {
+      recordPortfolioVisit();
+    }
+  }, [isAdminRoute]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -78,6 +104,7 @@ export default function App() {
   }, [openOwnerModal]);
 
   useEffect(() => {
+    if (isAdminRoute) return undefined;
     const lenis = initLenis();
 
     const stripSectionHash = () => {
@@ -93,34 +120,42 @@ export default function App() {
 
     stripSectionHash();
     return () => lenis.destroy();
-  }, []);
+  }, [isAdminRoute]);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-white dark:bg-[#07110C] text-slate-900 dark:text-slate-100 selection:bg-[#1B4332]/15 selection:text-[#1B4332] dark:selection:bg-[#52B788]/20 dark:selection:text-[#95D5B2] transition-colors duration-300">
-        <ScrollProgress />
-        <CustomCursor />
-        <BackgroundCanvas />
-        <Navbar onOpenResume={() => setResumeModalOpen(true)} />
-        <main className="relative z-10">
-          <Hero />
-          <About />
-          <Services />
-          <Skills />
-          <Projects />
-          <Achievements />
-          <Contact />
-        </main>
-        <Footer onOwnerTrigger={openOwnerModal} />
-
-        <ResumeModal isOpen={resumeModalOpen} onClose={() => setResumeModalOpen(false)} />
-
-        {mountOwnerModal && (
+    <PortfolioProvider>
+      <MotionConfig reducedMotion="user">
+        {isAdminRoute ? (
           <Suspense fallback={null}>
-            <OwnerAnalyticsModal isOpen={ownerModalOpen} onClose={closeOwnerModal} />
+            <AdminPage onNavigateHome={navigateHome} />
           </Suspense>
+        ) : (
+          <div className="relative min-h-screen bg-white dark:bg-[#07110C] text-slate-900 dark:text-slate-100 selection:bg-[#1B4332]/15 selection:text-[#1B4332] dark:selection:bg-[#52B788]/20 dark:selection:text-[#95D5B2] transition-colors duration-300">
+            <ScrollProgress />
+            <CustomCursor />
+            <BackgroundCanvas />
+            <Navbar onOpenResume={() => setResumeModalOpen(true)} />
+            <main className="relative z-10">
+              <Hero />
+              <About />
+              <Services />
+              <Skills />
+              <Projects />
+              <Achievements />
+              <Contact />
+            </main>
+            <Footer onOwnerTrigger={openOwnerModal} />
+
+            <ResumeModal isOpen={resumeModalOpen} onClose={() => setResumeModalOpen(false)} />
+
+            {mountOwnerModal && (
+              <Suspense fallback={null}>
+                <OwnerAnalyticsModal isOpen={ownerModalOpen} onClose={closeOwnerModal} />
+              </Suspense>
+            )}
+          </div>
         )}
-      </div>
-    </MotionConfig>
+      </MotionConfig>
+    </PortfolioProvider>
   );
 }

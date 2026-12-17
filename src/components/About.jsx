@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Briefcase, GraduationCap, Trophy, Users, Award, Code2, Sparkles } from 'lucide-react';
-import { personalInfo, stats, internships, education, achievements } from '../data/portfolioData';
+import { stats, internships, education, achievements } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 const tabs = [
   { id: 'experience', label: 'Internships', icon: Briefcase },
@@ -11,6 +12,7 @@ const tabs = [
 
 export default function About() {
   const [tab, setTab] = useState('experience');
+  const { profile } = usePortfolio();
 
   return (
     <section id="about" className="py-24 relative z-10">
@@ -78,17 +80,34 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-6">
             <div className="p-8 rounded-3xl bg-white dark:bg-[#0B1913]/90 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 backdrop-blur-xl space-y-6 shadow-card-soft">
+              {profile.profilePhotoUrl && (
+                <div className="flex items-center gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+                  <img
+                    src={profile.profilePhotoUrl}
+                    alt={profile.fullName}
+                    className="w-16 h-16 rounded-2xl object-cover border-2 border-[#2D6A4F]/60 shadow-sm shrink-0"
+                  />
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white font-display">
+                      {profile.fullName}
+                    </h3>
+                    <p className="text-xs font-mono text-[#2D6A4F] dark:text-[#74C69D]">
+                      {profile.title}
+                    </p>
+                  </div>
+                </div>
+              )}
               <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display flex items-center gap-2.5">
                 <span className="w-3 h-3 rounded-full bg-gradient-to-r from-[#1B4332] to-[#40916C]" />
                 <span>Personal Overview</span>
               </h3>
               <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-                {personalInfo.aboutDetailed}
+                {profile.aboutDetailed}
               </p>
               <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs">
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-slate-500 dark:text-slate-400 font-mono">Location</span>
-                  <span className="text-slate-800 dark:text-slate-200 font-medium text-right">{personalInfo.location}</span>
+                  <span className="text-slate-800 dark:text-slate-200 font-medium text-right">{profile.location}</span>
                 </div>
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-slate-500 dark:text-slate-400 font-mono">Degree</span>
