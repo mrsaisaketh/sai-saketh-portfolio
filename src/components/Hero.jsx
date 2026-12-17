@@ -8,7 +8,6 @@ import {
   ArrowUpRight,
   Copy,
   Check,
-  MapPin,
   User,
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
@@ -39,26 +38,6 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Editorial Intro */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="flex flex-wrap items-center gap-3">
-              {profile.availableForHire && (
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#0B1913] border border-[#2D6A4F]/60 text-[11px] font-mono text-[#B7E4C7]"
-                >
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#52B788] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#52B788]" />
-                  </span>
-                  <span>OPEN TO ROLES</span>
-                </motion.div>
-              )}
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">
-                <MapPin className="w-3.5 h-3.5 text-[#2D6A4F] dark:text-[#74C69D]" />
-                {profile.location}
-              </span>
-            </div>
-
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}

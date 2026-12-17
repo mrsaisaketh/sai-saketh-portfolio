@@ -62,19 +62,11 @@ export default function Navbar({ onOpenResume }) {
         <button
           type="button"
           onClick={() => scrollToSection()}
-          className="flex items-center gap-3 group shrink-0 text-left"
+          className="flex items-center group shrink-0 text-left"
         >
-          <div className="w-9 h-9 rounded-lg bg-[#0B1913] border border-[#2D6A4F]/60 flex items-center justify-center font-display font-black text-xs tracking-tighter text-[#74C69D] group-hover:border-[#52B788] transition-colors">
-            SS
-          </div>
-          <div className="flex flex-col leading-none">
-            <span className="font-display font-extrabold text-base tracking-wide text-slate-900 dark:text-white">
-              M. Sai Saketh
-            </span>
-            <span className="text-[10px] font-mono text-[#2D6A4F] dark:text-[#74C69D] tracking-widest uppercase mt-1">
-              SWE &amp; AI Portfolio
-            </span>
-          </div>
+          <span className="font-display font-extrabold text-lg tracking-wide text-slate-900 dark:text-white group-hover:text-[#1B4332] dark:group-hover:text-[#74C69D] transition-colors">
+            M. Sai Saketh
+          </span>
         </button>
 
         <nav
