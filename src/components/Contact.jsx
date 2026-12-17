@@ -1,16 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import confetti from 'canvas-confetti';
 import {
   Mail,
-  Phone,
-  MapPin,
   Send,
   CheckCircle2,
   AlertCircle,
   Loader2,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
@@ -258,41 +254,9 @@ export default function Contact() {
           </p>
         </div>
 
-        {/* Integrated Split Contact Frame */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-[#1B4332]/20 dark:border-[#2D6A4F]/60 shadow-xl bg-white dark:bg-[#0B1913]">
-          {/* Left Dark-Edition Contact Panel */}
-          <div className="lg:col-span-5 bg-[#0B1913] text-[#E8F5EE] p-8 sm:p-10 flex flex-col justify-between gap-8">
-            <div className="space-y-4">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#12291F] border border-[#2D6A4F]/60 text-[11px] font-mono text-[#95D5B2]">
-                <Sparkles className="w-3.5 h-3.5 text-[#74C69D]" /> Response within 12 hours
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-black font-display text-white leading-tight">
-                Let&apos;s build something solid together.
-              </h3>
-              <p className="text-xs sm:text-sm text-[#B7E4C7]/80 leading-relaxed">
-                Open to full-stack web development, Generative AI engineering, and software engineering internships or roles.
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <a href={`mailto:${profile.email}`} className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#12291F] border border-[#2D6A4F]/50 hover:border-[#52B788] transition-colors">
-                <div className="w-9 h-9 rounded-lg bg-[#06100C] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] shrink-0"><Mail className="w-4 h-4" /></div>
-                <div className="min-w-0"><p className="text-[10px] font-mono text-[#95D5B2]/70 uppercase">Email</p><p className="text-xs font-semibold text-white truncate">{profile.email}</p></div>
-              </a>
-              <a href={`tel:${profile.phone}`} className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#12291F] border border-[#2D6A4F]/50 hover:border-[#52B788] transition-colors">
-                <div className="w-9 h-9 rounded-lg bg-[#06100C] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] shrink-0"><Phone className="w-4 h-4" /></div>
-                <div><p className="text-[10px] font-mono text-[#95D5B2]/70 uppercase">Phone</p><p className="text-xs font-semibold text-white">{profile.phone}</p></div>
-              </a>
-              <div className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#12291F] border border-[#2D6A4F]/50">
-                <div className="w-9 h-9 rounded-lg bg-[#06100C] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] shrink-0"><MapPin className="w-4 h-4" /></div>
-                <div><p className="text-[10px] font-mono text-[#95D5B2]/70 uppercase">Location</p><p className="text-xs font-semibold text-white">{profile.location}</p></div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Form Panel */}
-          <div className="lg:col-span-7">
-            <form ref={formRef} onSubmit={handleSubmit} method="POST" aria-labelledby="contact-form-heading" className="p-8 sm:p-10 space-y-5">
+        {/* Contact Form Card */}
+        <div className="max-w-3xl mx-auto rounded-2xl overflow-hidden border border-[#1B4332]/20 dark:border-[#2D6A4F]/60 shadow-xl bg-white dark:bg-[#0B1913]">
+          <form ref={formRef} onSubmit={handleSubmit} method="POST" aria-labelledby="contact-form-heading" className="p-8 sm:p-10 space-y-5">
               <h3 id="contact-form-heading" className="text-xl font-extrabold text-slate-900 dark:text-white font-display">Send A Message</h3>
               {status && (
                 <div
@@ -405,7 +369,6 @@ export default function Contact() {
                 <span>{loading ? 'Sending Message...' : 'Send Message'}</span>
               </button>
             </form>
-          </div>
         </div>
       </div>
 
