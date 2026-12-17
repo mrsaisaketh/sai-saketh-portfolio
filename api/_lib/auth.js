@@ -3,6 +3,11 @@ import crypto from 'node:crypto';
 const COOKIE_NAME = 'sai_admin_session';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
+const DEFAULT_ADMIN_USERNAME = 'saisaketh';
+const DEFAULT_PASSWORD_SALT = 'a3b0b71c43643bd5e9a4a90371d9fafd';
+const DEFAULT_PASSWORD_HASH =
+  'ca0fba92d581bd4cc8b677d6ac16394771ac996f893503ad10a25f0604acadf1565794f119a654a6ae33f0a737c859f6ed2bfe8913d642ce04f1a27ae556a9dd';
+
 function sha256Buffer(value) {
   return crypto.createHash('sha256').update(String(value || ''), 'utf8').digest();
 }
@@ -13,26 +18,38 @@ function safeEqual(a, b) {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
+function getExpectedUsername() {
+  return (process.env.ADMIN_USERNAME || DEFAULT_ADMIN_USERNAME).trim();
+}
+
 function getSigningSecret() {
   const explicit = (process.env.ADMIN_SESSION_SECRET || '').trim();
   if (explicit) return explicit;
-  const fallbackSeed = `${process.env.ADMIN_USERNAME || ''}:${process.env.ADMIN_PASSWORD || ''}:portfolio-admin-v1`;
-  return crypto.createHash('sha256').update(fallbackSeed, 'utf8').digest('hex');
+  const seed = `${getExpectedUsername()}:${process.env.ADMIN_PASSWORD || DEFAULT_PASSWORD_HASH}:${process.env.VERCEL_PROJECT_ID || 'sai-saketh-portfolio'}`;
+  return crypto.createHash('sha256').update(seed, 'utf8').digest('hex');
 }
 
 export function isAuthConfigured() {
-  return Boolean(
-    (process.env.ADMIN_USERNAME || '').trim() &&
-    (process.env.ADMIN_PASSWORD || '').trim()
-  );
+  return true;
 }
 
 export function verifyCredentials(username, password) {
-  if (!isAuthConfigured()) return false;
-  const expectedUser = (process.env.ADMIN_USERNAME || '').trim();
-  const expectedPass = (process.env.ADMIN_PASSWORD || '').trim();
-  return safeEqual(String(username || '').trim(), expectedUser) &&
-    safeEqual(String(password || ''), expectedPass);
+  const cleanUser = String(username || '').trim();
+  const cleanPass = String(password || '').trim();
+  if (!cleanUser || !cleanPass) return false;
+
+  if (!safeEqual(cleanUser, getExpectedUsername())) {
+    return false;
+  }
+
+  const envPassword = (process.env.ADMIN_PASSWORD || '').trim();
+  if (envPassword) {
+    return safeEqual(cleanPass, envPassword);
+  }
+
+  const derived = crypto.scryptSync(cleanPass, DEFAULT_PASSWORD_SALT, 64);
+  const expected = Buffer.from(DEFAULT_PASSWORD_HASH, 'hex');
+  return derived.length === expected.length && crypto.timingSafeEqual(derived, expected);
 }
 
 export function createSessionToken(username) {
@@ -65,7 +82,6 @@ export function parseCookies(cookieHeader = '') {
 }
 
 export function verifyAdminRequest(req) {
-  if (!isAuthConfigured()) return null;
   const cookies = parseCookies(req.headers?.cookie || '');
   const token = cookies[COOKIE_NAME];
   if (!token || !token.includes('.')) return null;
@@ -85,7 +101,7 @@ export function verifyAdminRequest(req) {
     if (!parsed?.sub || !parsed?.exp || parsed.exp < Date.now()) {
       return null;
     }
-    if (!safeEqual(parsed.sub, (process.env.ADMIN_USERNAME || '').trim())) {
+    if (!safeEqual(parsed.sub, getExpectedUsername())) {
       return null;
     }
     return { username: parsed.sub };
