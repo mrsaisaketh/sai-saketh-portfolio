@@ -9,15 +9,11 @@ import {
   Copy,
   Check,
   MapPin,
-  GraduationCap,
-  Award,
-  Layers,
+  User,
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import MagneticButton from './MagneticButton';
 import { scrollToSection } from '../utils/lenis';
-
-const focusTags = ['React & Node.js', 'Python & Gen AI', 'OpenCV & IoT', 'Cybersecurity & Blockchain'];
 
 export default function Hero() {
   const { profile } = usePortfolio();
@@ -162,81 +158,31 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Right Architectural Bento Card */}
+          {/* Right Profile Picture Frame */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-5"
+            className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="rounded-2xl bg-[#0B1913] border border-[#2D6A4F]/60 p-6 shadow-2xl text-[#E8F5EE] space-y-5">
-              {/* Profile Identity Header */}
-              <div className="flex items-center gap-4 pb-5 border-b border-[#2D6A4F]/40">
+            <div className="relative w-full max-w-[360px] sm:max-w-[390px] aspect-[4/5] rounded-3xl bg-[#0B1913] border-2 border-[#2D6A4F]/70 p-2.5 shadow-2xl overflow-hidden">
+              <div className="w-full h-full rounded-2xl overflow-hidden bg-[#12291F] flex items-center justify-center">
                 {profile.profilePhotoUrl ? (
                   <img
                     src={profile.profilePhotoUrl}
                     alt={profile.fullName}
-                    className="w-20 h-20 rounded-xl object-cover border-2 border-[#52B788] shrink-0"
+                    className="w-full h-full object-cover object-center"
                   />
                 ) : (
-                  <div className="w-20 h-20 rounded-xl bg-[#12291F] border border-[#2D6A4F]/70 flex items-center justify-center font-display font-black text-2xl text-[#74C69D] shrink-0">
-                    SS
+                  <div className="flex flex-col items-center justify-center gap-3 text-center p-6">
+                    <div className="w-24 h-24 rounded-full bg-[#0B1913] border border-[#2D6A4F]/70 flex items-center justify-center text-[#74C69D]">
+                      <User className="w-11 h-11" />
+                    </div>
+                    <p className="text-sm font-display font-bold text-[#D8F3DC]">
+                      {profile.fullName}
+                    </p>
                   </div>
                 )}
-                <div className="min-w-0 space-y-1">
-                  <p className="text-[11px] font-mono uppercase tracking-widest text-[#74C69D]">
-                    Engineering Dossier
-                  </p>
-                  <h2 className="text-lg font-extrabold font-display text-white truncate">
-                    {profile.fullName}
-                  </h2>
-                  <p className="text-xs text-[#B7E4C7]/90 flex items-center gap-1.5">
-                    <GraduationCap className="w-3.5 h-3.5 text-[#74C69D] shrink-0" />
-                    <span className="truncate">B.Tech CSE · NSRIT (2023–2027)</span>
-                  </p>
-                </div>
-              </div>
-
-              {/* 3-Cell Key Proof Strip */}
-              <div className="grid grid-cols-3 divide-x divide-[#2D6A4F]/40 rounded-xl bg-[#06100C] border border-[#1B4332] py-3.5 text-center">
-                <div className="px-2">
-                  <p className="text-lg font-black font-display text-white">1st</p>
-                  <p className="text-[10px] font-mono text-[#95D5B2]/80 uppercase">Ideathon</p>
-                </div>
-                <div className="px-2">
-                  <p className="text-lg font-black font-display text-white">10+</p>
-                  <p className="text-[10px] font-mono text-[#95D5B2]/80 uppercase">Hackathons</p>
-                </div>
-                <div className="px-2">
-                  <p className="text-lg font-black font-display text-white">576+</p>
-                  <p className="text-[10px] font-mono text-[#95D5B2]/80 uppercase">Led</p>
-                </div>
-              </div>
-
-              {/* Core Focus Areas */}
-              <div className="space-y-2.5">
-                <p className="text-[11px] font-mono uppercase tracking-wider text-[#95D5B2]/80 flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-[#74C69D]" /> Core Engineering Focus
-                </p>
-                <div className="grid grid-cols-2 gap-2">
-                  {focusTags.map((tag) => (
-                    <div
-                      key={tag}
-                      className="px-3 py-2 rounded-lg bg-[#12291F] border border-[#2D6A4F]/50 text-[11px] font-mono text-[#D8F3DC] truncate"
-                    >
-                      {tag}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Highlight Strip */}
-              <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#12291F]/70 border border-[#2D6A4F]/40 text-xs">
-                <span className="flex items-center gap-2 text-[#D8F3DC] font-medium">
-                  <Award className="w-4 h-4 text-[#74C69D] shrink-0" />
-                  3 Industry Internships
-                </span>
-                <span className="font-mono text-[11px] text-[#74C69D]">2025 – 2026</span>
               </div>
             </div>
           </motion.div>

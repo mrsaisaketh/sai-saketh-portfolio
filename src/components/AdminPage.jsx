@@ -396,9 +396,16 @@ export default function AdminPage({ onNavigateHome }) {
         ) : (
           <form onSubmit={handleSave} className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#F2F8F4] dark:bg-[#0B1913] border border-[#1B4332]/15 dark:border-[#2D6A4F]/50">
-              <p className="text-xs font-mono text-slate-600 dark:text-slate-300">
-                Select a photo or resume PDF below, then click <strong className="text-[#1B4332] dark:text-[#74C69D]">Save &amp; Publish Changes</strong>.
-              </p>
+              <div className="space-y-0.5">
+                <p className="text-xs font-mono text-slate-700 dark:text-slate-200">
+                  {storageConfigured
+                    ? 'Cloud Sync: Connected (Vercel Blob — visible to all visitors)'
+                    : 'Storage: Browser-only (BLOB_READ_WRITE_TOKEN missing in Vercel Production Env)'}
+                </p>
+                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  Select a photo or resume PDF below, then click Save &amp; Publish Changes.
+                </p>
+              </div>
               <button
                 type="submit"
                 disabled={saving}
@@ -465,9 +472,18 @@ export default function AdminPage({ onNavigateHome }) {
                     </label>
 
                     {selectedPhoto && (
-                      <p className="text-[11px] font-mono text-[#2D6A4F] dark:text-[#74C69D] truncate">
-                        Selected: {selectedPhoto.name}
-                      </p>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="text-[11px] font-mono text-[#2D6A4F] dark:text-[#74C69D] truncate">
+                          Selected: {selectedPhoto.name}
+                        </p>
+                        <button
+                          type="submit"
+                          disabled={saving}
+                          className="px-3 py-1 rounded-lg bg-[#1B4332] text-white text-[11px] font-semibold hover:bg-[#2D6A4F] disabled:opacity-50"
+                        >
+                          {saving ? 'Saving...' : 'Save Photo Now'}
+                        </button>
+                      </div>
                     )}
 
                     {(profile.profilePhotoUrl || selectedPhoto) && !removePhoto && (
