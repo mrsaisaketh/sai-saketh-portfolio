@@ -409,18 +409,6 @@ export default function AdminPage({ onNavigateHome }) {
               </button>
             </div>
 
-            {!storageConfigured && (
-              <div className="p-4 rounded-2xl bg-[#F2F8F4] dark:bg-[#0B1913] border border-[#1B4332]/20 dark:border-[#2D6A4F]/60 text-xs text-slate-700 dark:text-slate-300 space-y-1">
-                <p className="font-semibold text-[#1B4332] dark:text-[#74C69D]">
-                  Browser Preview Storage Active (Global Cloud Sync Optional)
-                </p>
-                <p className="leading-relaxed">
-                  Changes you save now will display immediately in your browser. To sync uploads globally for all visitors, connect{' '}
-                  <strong>Vercel Dashboard → Project → Storage → Create Database → Blob → Connect to Project</strong> and redeploy.
-                </p>
-              </div>
-            )}
-
             {saveMessage && (
               <div
                 role={saveMessage.type === 'error' ? 'alert' : 'status'}
