@@ -378,16 +378,29 @@ export default function AdminPage({ onNavigateHome }) {
           </div>
         ) : (
           <form onSubmit={handleSave} className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#F2F8F4] dark:bg-[#0B1913] border border-[#1B4332]/15 dark:border-[#2D6A4F]/50">
+              <p className="text-xs font-mono text-slate-600 dark:text-slate-300">
+                Select a photo or resume PDF below, then click <strong className="text-[#1B4332] dark:text-[#74C69D]">Save &amp; Publish Changes</strong>.
+              </p>
+              <button
+                type="submit"
+                disabled={saving}
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] text-white font-bold text-xs uppercase tracking-wider hover:opacity-95 shadow-glow-primary inline-flex items-center gap-2 disabled:opacity-50"
+              >
+                {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                <span>{saving ? 'Saving...' : 'Save & Publish Changes'}</span>
+              </button>
+            </div>
+
             {!storageConfigured && (
               <div className="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-2">
                 <div className="flex items-center gap-2 font-bold text-sm">
                   <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>Vercel Blob Storage Not Connected</span>
+                  <span>Vercel Blob Storage Not Connected on This Deployment</span>
                 </div>
                 <p className="leading-relaxed">
-                  To persist uploaded photos and resumes for all visitors, connect a Vercel Blob store in your Vercel Dashboard:
-                  <strong> Project → Storage → Create Database → Blob → Connect to Project</strong> (sets{' '}
-                  <code className="font-mono bg-amber-100 px-1 rounded">BLOB_READ_WRITE_TOKEN</code> automatically).
+                  Uploads cannot be saved until Vercel Blob is connected: open <strong>Vercel Dashboard → Project → Storage → Create Database → Blob → Connect to Project</strong> (sets{' '}
+                  <code className="font-mono bg-amber-100 px-1 rounded">BLOB_READ_WRITE_TOKEN</code>), then <strong>Redeploy</strong>.
                 </p>
               </div>
             )}

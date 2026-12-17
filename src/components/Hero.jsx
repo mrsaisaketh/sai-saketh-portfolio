@@ -179,17 +179,17 @@ export default function Hero() {
               <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-gradient-to-br from-[#2D6A4F]/35 to-[#40916C]/20 blur-2xl pointer-events-none" />
 
               {profile.profilePhotoUrl && (
-                <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-[#12291F]/80 border border-[#2D6A4F]/50 relative z-10">
+                <div className="flex items-center gap-4 p-3.5 rounded-2xl bg-[#12291F]/90 border border-[#2D6A4F]/60 relative z-10 shadow-sm">
                   <img
                     src={profile.profilePhotoUrl}
                     alt={profile.fullName}
-                    className="w-14 h-14 rounded-xl object-cover border-2 border-[#52B788]/70 shrink-0 shadow-sm"
+                    className="w-20 h-20 rounded-2xl object-cover border-2 border-[#52B788] shrink-0 shadow-md"
                   />
-                  <div className="min-w-0">
-                    <p className="text-sm font-bold text-white font-display truncate">
+                  <div className="min-w-0 space-y-0.5">
+                    <p className="text-base font-extrabold text-white font-display truncate">
                       {profile.fullName}
                     </p>
-                    <p className="text-[11px] font-mono text-[#95D5B2] truncate">
+                    <p className="text-xs font-mono text-[#95D5B2] truncate">
                       {profile.title}
                     </p>
                   </div>

@@ -1,4 +1,4 @@
-import { del, list, put } from '@vercel/blob';
+import { del, get, list, put } from '@vercel/blob';
 
 const CONFIG_PATH = 'portfolio/config.json';
 const ALLOWED_IMAGE_TYPES = {
@@ -26,6 +26,52 @@ function cleanUrl(val) {
   return undefined;
 }
 
+async function putBlobSmart(pathname, body, options = {}) {
+  try {
+    return await put(pathname, body, { ...options, access: 'public' });
+  } catch (err) {
+    const msg = String(err?.message || '').toLowerCase();
+    if (msg.includes('private') || msg.includes('access')) {
+      return await put(pathname, body, { ...options, access: 'private' });
+    }
+    throw err;
+  }
+}
+
+export async function readBlobBuffer(urlOrPathname) {
+  if (!urlOrPathname || !isStorageConfigured()) return null;
+
+  for (const access of ['private', 'public']) {
+    try {
+      const result = await get(urlOrPathname, { access, useCache: false });
+      if (result && result.statusCode === 200 && result.stream) {
+        const arrayBuffer = await new Response(result.stream).arrayBuffer();
+        return {
+          buffer: Buffer.from(arrayBuffer),
+          contentType: result.blob?.contentType || 'application/octet-stream',
+        };
+      }
+    } catch {
+      // Try next access mode
+    }
+  }
+
+  try {
+    const res = await fetch(`${urlOrPathname}?t=${Date.now()}`, { cache: 'no-store' });
+    if (res.ok) {
+      const arrayBuffer = await res.arrayBuffer();
+      return {
+        buffer: Buffer.from(arrayBuffer),
+        contentType: res.headers.get('content-type') || 'application/octet-stream',
+      };
+    }
+  } catch {
+    // Ignore fetch error
+  }
+
+  return null;
+}
+
 export async function getPortfolioConfig() {
   if (!isStorageConfigured()) {
     return { configured: false, data: null };
@@ -38,14 +84,12 @@ export async function getPortfolioConfig() {
       return { configured: true, data: {} };
     }
 
-    const res = await fetch(`${configBlob.url}?t=${Date.now()}`, {
-      cache: 'no-store',
-    });
-    if (!res.ok) {
+    const blobData = await readBlobBuffer(configBlob.url);
+    if (!blobData) {
       return { configured: true, data: {} };
     }
 
-    const parsed = await res.json().catch(() => ({}));
+    const parsed = JSON.parse(blobData.buffer.toString('utf8'));
     return { configured: true, data: parsed && typeof parsed === 'object' ? parsed : {} };
   } catch {
     return { configured: true, data: {} };
@@ -55,7 +99,9 @@ export async function getPortfolioConfig() {
 export async function savePortfolioUpdate({ profile, photo, resume, removePhoto, resetResume }) {
   if (!isStorageConfigured()) {
     throw Object.assign(
-      new Error('Vercel Blob storage is not configured (missing BLOB_READ_WRITE_TOKEN).'),
+      new Error(
+        'Vercel Blob storage is not connected on this deployment. In Vercel Dashboard go to Storage -> Create Database -> Blob -> Connect to Project, then redeploy.'
+      ),
       { statusCode: 503 }
     );
   }
@@ -64,6 +110,7 @@ export async function savePortfolioUpdate({ profile, photo, resume, removePhoto,
   const prevConfig = existing && typeof existing === 'object' ? existing : {};
 
   let nextPhotoUrl = prevConfig.profilePhotoUrl || '';
+  let nextPhotoType = prevConfig.profilePhotoType || 'image/jpeg';
   let nextResumeUrl = prevConfig.resumeUrl || '';
   let nextResumeName = prevConfig.resumeFileName || 'Sai_Saketh_Resume.pdf';
 
@@ -72,6 +119,7 @@ export async function savePortfolioUpdate({ profile, photo, resume, removePhoto,
       await del(nextPhotoUrl).catch(() => {});
     }
     nextPhotoUrl = '';
+    nextPhotoType = '';
   }
 
   if (photo && photo.dataBase64) {
@@ -89,8 +137,7 @@ export async function savePortfolioUpdate({ profile, photo, resume, removePhoto,
       });
     }
 
-    const uploaded = await put(`portfolio/profile-photo-${Date.now()}${ext}`, buffer, {
-      access: 'public',
+    const uploaded = await putBlobSmart(`portfolio/profile-photo-${Date.now()}${ext}`, buffer, {
       contentType: photo.mimeType,
       addRandomSuffix: true,
     });
@@ -99,6 +146,7 @@ export async function savePortfolioUpdate({ profile, photo, resume, removePhoto,
       await del(nextPhotoUrl).catch(() => {});
     }
     nextPhotoUrl = uploaded.url;
+    nextPhotoType = photo.mimeType;
   }
 
   if (resetResume) {
@@ -130,8 +178,7 @@ export async function savePortfolioUpdate({ profile, photo, resume, removePhoto,
       '_'
     );
 
-    const uploaded = await put(`portfolio/resume-${Date.now()}.pdf`, buffer, {
-      access: 'public',
+    const uploaded = await putBlobSmart(`portfolio/resume-${Date.now()}.pdf`, buffer, {
       contentType: 'application/pdf',
       addRandomSuffix: true,
     });
@@ -168,13 +215,13 @@ export async function savePortfolioUpdate({ profile, photo, resume, removePhoto,
       ? { availableForHire: incoming.availableForHire }
       : {}),
     profilePhotoUrl: nextPhotoUrl,
+    profilePhotoType: nextPhotoType,
     resumeUrl: nextResumeUrl,
     resumeFileName: nextResumeName,
     updatedAt: new Date().toISOString(),
   };
 
-  await put(CONFIG_PATH, JSON.stringify(nextConfig), {
-    access: 'public',
+  await putBlobSmart(CONFIG_PATH, JSON.stringify(nextConfig), {
     contentType: 'application/json',
     addRandomSuffix: false,
     allowOverwrite: true,

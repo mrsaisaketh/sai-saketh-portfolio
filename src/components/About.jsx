@@ -85,7 +85,7 @@ export default function About() {
                   <img
                     src={profile.profilePhotoUrl}
                     alt={profile.fullName}
-                    className="w-16 h-16 rounded-2xl object-cover border-2 border-[#2D6A4F]/60 shadow-sm shrink-0"
+                    className="w-20 h-20 rounded-2xl object-cover border-2 border-[#2D6A4F]/70 shadow-sm shrink-0"
                   />
                   <div>
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white font-display">

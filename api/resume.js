@@ -1,4 +1,4 @@
-import { getPortfolioConfig } from './_lib/storage.js';
+import { getPortfolioConfig, readBlobBuffer } from './_lib/storage.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -17,16 +17,14 @@ export default async function handler(req, res) {
       return;
     }
 
-    const upstream = await fetch(resumeUrl, { cache: 'no-store' });
-    if (!upstream.ok) {
+    const blob = await readBlobBuffer(resumeUrl);
+    if (!blob) {
       res.statusCode = 302;
       res.setHeader('Location', '/Sai_Saketh_Resume.pdf');
       res.end();
       return;
     }
 
-    const arrayBuffer = await upstream.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
     const fileName = (data?.resumeFileName || 'Sai_Saketh_Resume.pdf').replace(
       /[^a-zA-Z0-9._-]/g,
       '_'
@@ -40,7 +38,7 @@ export default async function handler(req, res) {
       `${inline ? 'inline' : 'attachment'}; filename="${fileName}"`
     );
     res.setHeader('Cache-Control', 'no-store');
-    res.end(buffer);
+    res.end(blob.buffer);
   } catch {
     res.statusCode = 302;
     res.setHeader('Location', '/Sai_Saketh_Resume.pdf');

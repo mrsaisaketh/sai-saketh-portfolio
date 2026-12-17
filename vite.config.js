@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 function localApiPlugin() {
   const routes = {
     '/api/portfolio': () => import('./api/portfolio.js'),
+    '/api/photo': () => import('./api/photo.js'),
     '/api/resume': () => import('./api/resume.js'),
     '/api/admin/session': () => import('./api/admin/session.js'),
     '/api/admin/login': () => import('./api/admin/login.js'),
