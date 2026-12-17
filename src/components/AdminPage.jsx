@@ -18,6 +18,7 @@ import {
   User,
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
+import { saveLocalOverrides } from '../utils/localOverrides';
 
 const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
 const MAX_RESUME_BYTES = 3 * 1024 * 1024;
@@ -187,36 +188,56 @@ export default function AdminPage({ onNavigateHome }) {
     setSaveMessage(null);
 
     try {
-      const payload = {
-        profile: formState,
-        removePhoto,
-        resetResume,
-      };
-
-      if (selectedPhoto) {
-        payload.photo = {
-          fileName: selectedPhoto.name,
-          mimeType: selectedPhoto.type,
-          dataBase64: await fileToBase64(selectedPhoto),
+      if (storageConfigured) {
+        const payload = {
+          profile: formState,
+          removePhoto,
+          resetResume,
         };
-      }
 
-      if (selectedResume) {
-        payload.resume = {
-          fileName: selectedResume.name,
-          mimeType: selectedResume.type,
-          dataBase64: await fileToBase64(selectedResume),
-        };
-      }
+        if (selectedPhoto) {
+          payload.photo = {
+            fileName: selectedPhoto.name,
+            mimeType: selectedPhoto.type,
+            dataBase64: await fileToBase64(selectedPhoto),
+          };
+        }
 
-      const res = await fetch('/api/admin/update', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(data.error || 'Could not save changes.');
+        if (selectedResume) {
+          payload.resume = {
+            fileName: selectedResume.name,
+            mimeType: selectedResume.type,
+            dataBase64: await fileToBase64(selectedResume),
+          };
+        }
+
+        const res = await fetch('/api/admin/update', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || 'Could not save changes.');
+        }
+
+        setSaveMessage({
+          type: 'success',
+          text: 'Profile & Resume published! Visitors on mrsaisaketh.vercel.app will now see your latest changes.',
+        });
+      } else {
+        await saveLocalOverrides({
+          profile: formState,
+          photoFile: selectedPhoto,
+          resumeFile: selectedResume,
+          removePhoto,
+          resetResume,
+        });
+
+        setSaveMessage({
+          type: 'success',
+          text: 'Saved in this browser! Connect Vercel Blob in Vercel Dashboard (Storage → Blob → Connect to Project) and redeploy to publish globally to all visitors.',
+        });
       }
 
       setSelectedPhoto(null);
@@ -229,10 +250,6 @@ export default function AdminPage({ onNavigateHome }) {
       setResetResume(false);
 
       await refreshPortfolio();
-      setSaveMessage({
-        type: 'success',
-        text: 'Profile & Resume updated! Visitors on mrsaisaketh.vercel.app will now see your latest changes.',
-      });
     } catch (err) {
       setSaveMessage({ type: 'error', text: err?.message || 'Save failed.' });
     } finally {
@@ -393,14 +410,13 @@ export default function AdminPage({ onNavigateHome }) {
             </div>
 
             {!storageConfigured && (
-              <div className="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-2">
-                <div className="flex items-center gap-2 font-bold text-sm">
-                  <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>Vercel Blob Storage Not Connected on This Deployment</span>
-                </div>
+              <div className="p-4 rounded-2xl bg-[#F2F8F4] dark:bg-[#0B1913] border border-[#1B4332]/20 dark:border-[#2D6A4F]/60 text-xs text-slate-700 dark:text-slate-300 space-y-1">
+                <p className="font-semibold text-[#1B4332] dark:text-[#74C69D]">
+                  Browser Preview Storage Active (Global Cloud Sync Optional)
+                </p>
                 <p className="leading-relaxed">
-                  Uploads cannot be saved until Vercel Blob is connected: open <strong>Vercel Dashboard → Project → Storage → Create Database → Blob → Connect to Project</strong> (sets{' '}
-                  <code className="font-mono bg-amber-100 px-1 rounded">BLOB_READ_WRITE_TOKEN</code>), then <strong>Redeploy</strong>.
+                  Changes you save now will display immediately in your browser. To sync uploads globally for all visitors, connect{' '}
+                  <strong>Vercel Dashboard → Project → Storage → Create Database → Blob → Connect to Project</strong> and redeploy.
                 </p>
               </div>
             )}
