@@ -242,41 +242,58 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 relative z-10 bg-white dark:bg-[#0B1711]/40 border-t border-[#1B4332]/10 dark:border-[#2D6A4F]/40">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B1913] border border-[#2D6A4F]/60 text-xs font-mono text-[#B7E4C7] shadow-sm"><Mail className="w-3.5 h-3.5 text-[#74C69D]" /> GET IN TOUCH</motion.div>
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="text-3xl sm:text-5xl font-black font-display text-slate-900 dark:text-white tracking-tight">Let's Build Something <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1B4332] via-[#2D6A4F] to-[#40916C] dark:from-[#52B788] dark:to-[#95D5B2]">Extraordinary Together</span></motion.h2>
-          <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="text-slate-600 dark:text-slate-300 text-base leading-relaxed">Have a project in mind, internship offer, or technical query? Send a message directly.</motion.p>
+    <section id="contact" className="py-24 relative z-10 bg-white dark:bg-[#0B1711]/35 border-t border-[#1B4332]/10 dark:border-[#2D6A4F]/35">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#1B4332]/15 dark:border-[#2D6A4F]/40">
+          <div className="space-y-2 max-w-2xl">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#2D6A4F] dark:text-[#74C69D]">
+              06 / Contact
+            </p>
+            <h2 className="text-3xl sm:text-5xl font-black font-display text-slate-900 dark:text-white tracking-tight">
+              Start a Conversation
+            </h2>
+          </div>
+          <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md leading-relaxed">
+            Have an engineering role, project collaboration, or technical inquiry? Reach out directly below.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5 space-y-6">
-            <div className="p-8 rounded-3xl bg-white dark:bg-[#0B1913]/90 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 backdrop-blur-xl space-y-6 shadow-card-soft">
-              <div><h3 className="text-2xl font-extrabold text-slate-900 dark:text-white font-display">Contact Info</h3><p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Reach out via email, phone, or LinkedIn.</p></div>
-              <div className="space-y-4">
-                <a href={`mailto:${profile.email}`} className="flex items-center gap-4 p-4 rounded-2xl bg-[#F2F8F4] dark:bg-[#12291F]/80 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 group transition-colors hover:border-[#2D6A4F]">
-                  <div className="w-10 h-10 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] shadow-sm"><Mail className="w-4 h-4" /></div>
-                  <div><p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase">Email</p><p className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#1B4332] dark:group-hover:text-[#74C69D]">{profile.email}</p></div>
-                </a>
-                <a href={`tel:${profile.phone}`} className="flex items-center gap-4 p-4 rounded-2xl bg-[#F2F8F4] dark:bg-[#12291F]/80 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 group transition-colors hover:border-[#2D6A4F]">
-                  <div className="w-10 h-10 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] shadow-sm"><Phone className="w-4 h-4" /></div>
-                  <div><p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase">Phone</p><p className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#1B4332] dark:group-hover:text-[#74C69D]">{profile.phone}</p></div>
-                </a>
-                <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#F2F8F4] dark:bg-[#12291F]/80 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50">
-                  <div className="w-10 h-10 rounded-xl bg-[#0B1913] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] shadow-sm"><MapPin className="w-4 h-4" /></div>
-                  <div><p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase">Location</p><p className="text-xs font-semibold text-slate-800 dark:text-slate-200">{profile.location}</p></div>
-                </div>
-              </div>
-              <div className="p-3.5 rounded-2xl bg-[#0B1913] border border-[#2D6A4F]/60">
-                <p className="text-xs text-[#D8F3DC] flex items-center gap-2"><Sparkles className="w-4 h-4 text-[#74C69D] shrink-0" /> Response SLA: Within 12 hours.</p>
+        {/* Integrated Split Contact Frame */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-[#1B4332]/20 dark:border-[#2D6A4F]/60 shadow-xl bg-white dark:bg-[#0B1913]">
+          {/* Left Dark-Edition Contact Panel */}
+          <div className="lg:col-span-5 bg-[#0B1913] text-[#E8F5EE] p-8 sm:p-10 flex flex-col justify-between gap-8">
+            <div className="space-y-4">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#12291F] border border-[#2D6A4F]/60 text-[11px] font-mono text-[#95D5B2]">
+                <Sparkles className="w-3.5 h-3.5 text-[#74C69D]" /> Response within 12 hours
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-black font-display text-white leading-tight">
+                Let&apos;s build something solid together.
+              </h3>
+              <p className="text-xs sm:text-sm text-[#B7E4C7]/80 leading-relaxed">
+                Open to full-stack web development, Generative AI engineering, and software engineering internships or roles.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <a href={`mailto:${profile.email}`} className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#12291F] border border-[#2D6A4F]/50 hover:border-[#52B788] transition-colors">
+                <div className="w-9 h-9 rounded-lg bg-[#06100C] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] shrink-0"><Mail className="w-4 h-4" /></div>
+                <div className="min-w-0"><p className="text-[10px] font-mono text-[#95D5B2]/70 uppercase">Email</p><p className="text-xs font-semibold text-white truncate">{profile.email}</p></div>
+              </a>
+              <a href={`tel:${profile.phone}`} className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#12291F] border border-[#2D6A4F]/50 hover:border-[#52B788] transition-colors">
+                <div className="w-9 h-9 rounded-lg bg-[#06100C] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] shrink-0"><Phone className="w-4 h-4" /></div>
+                <div><p className="text-[10px] font-mono text-[#95D5B2]/70 uppercase">Phone</p><p className="text-xs font-semibold text-white">{profile.phone}</p></div>
+              </a>
+              <div className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#12291F] border border-[#2D6A4F]/50">
+                <div className="w-9 h-9 rounded-lg bg-[#06100C] border border-[#2D6A4F]/60 flex items-center justify-center text-[#74C69D] shrink-0"><MapPin className="w-4 h-4" /></div>
+                <div><p className="text-[10px] font-mono text-[#95D5B2]/70 uppercase">Location</p><p className="text-xs font-semibold text-white">{profile.location}</p></div>
               </div>
             </div>
           </div>
 
+          {/* Right Form Panel */}
           <div className="lg:col-span-7">
-            <form ref={formRef} onSubmit={handleSubmit} method="POST" aria-labelledby="contact-form-heading" className="p-8 sm:p-10 rounded-3xl bg-white dark:bg-[#0B1913]/90 border border-[#1B4332]/15 dark:border-[#2D6A4F]/50 backdrop-blur-xl space-y-5 shadow-card-soft">
-              <h3 id="contact-form-heading" className="text-2xl font-extrabold text-slate-900 dark:text-white font-display">Send A Message</h3>
+            <form ref={formRef} onSubmit={handleSubmit} method="POST" aria-labelledby="contact-form-heading" className="p-8 sm:p-10 space-y-5">
+              <h3 id="contact-form-heading" className="text-xl font-extrabold text-slate-900 dark:text-white font-display">Send A Message</h3>
               {status && (
                 <div
                   role={status.type === 'error' ? 'alert' : 'status'}
@@ -326,7 +343,7 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="Your Name"
                     required
-                    className="w-full px-4 py-3 rounded-xl bg-[#F2F8F4] dark:bg-[#12291F] border border-[#1B4332]/20 dark:border-[#2D6A4F]/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332] focus:border-[#1B4332]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#F6FAF7] dark:bg-[#12291F] border border-[#1B4332]/20 dark:border-[#2D6A4F]/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332] focus:border-[#1B4332]"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -345,7 +362,7 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="you@example.com"
                     required
-                    className="w-full px-4 py-3 rounded-xl bg-[#F2F8F4] dark:bg-[#12291F] border border-[#1B4332]/20 dark:border-[#2D6A4F]/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332] focus:border-[#1B4332]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#F6FAF7] dark:bg-[#12291F] border border-[#1B4332]/20 dark:border-[#2D6A4F]/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332] focus:border-[#1B4332]"
                   />
                 </div>
               </div>
@@ -362,7 +379,7 @@ export default function Contact() {
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder="Project inquiry, internship, or feedback"
-                  className="w-full px-4 py-3 rounded-xl bg-[#F2F8F4] dark:bg-[#12291F] border border-[#1B4332]/20 dark:border-[#2D6A4F]/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332] focus:border-[#1B4332]"
+                  className="w-full px-4 py-3 rounded-xl bg-[#F6FAF7] dark:bg-[#12291F] border border-[#1B4332]/20 dark:border-[#2D6A4F]/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332] focus:border-[#1B4332]"
                 />
               </div>
 
@@ -379,11 +396,11 @@ export default function Contact() {
                   onChange={handleChange}
                   placeholder="Write your message here..."
                   required
-                  className="w-full px-4 py-3 rounded-xl bg-[#F2F8F4] dark:bg-[#12291F] border border-[#1B4332]/20 dark:border-[#2D6A4F]/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332] focus:border-[#1B4332] resize-y"
+                  className="w-full px-4 py-3 rounded-xl bg-[#F6FAF7] dark:bg-[#12291F] border border-[#1B4332]/20 dark:border-[#2D6A4F]/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332] focus:border-[#1B4332] resize-y"
                 />
               </div>
 
-              <button type="submit" disabled={loading} className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] text-white font-extrabold text-xs uppercase tracking-wider hover:opacity-95 shadow-glow-primary flex items-center justify-center gap-2 disabled:opacity-50">
+              <button type="submit" disabled={loading} className="w-full py-3.5 rounded-xl bg-[#1B4332] hover:bg-[#2D6A4F] text-white font-bold text-xs uppercase tracking-wider shadow-glow-primary flex items-center justify-center gap-2 disabled:opacity-50 transition-colors">
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                 <span>{loading ? 'Sending Message...' : 'Send Message'}</span>
               </button>
